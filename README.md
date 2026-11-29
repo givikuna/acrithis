@@ -19,12 +19,7 @@ It achieves this by grounding every axiom and theorem in a trusted content-addre
 
 ## Methodologies
 
-The idea is to split up a proof into a set of dependencies in Lean into a Merkle Dependency Graph.
-
-This splits up into three kinds of vertices, theorems, axioms, and definitions.
-
-Definitions are like refinement/liquid types, sometimes full Martin-Löf types.
-Theorems are Lean programs, and axioms are postulated terms (this is the right term, I believe).
+Proof destructuring into Merkle Dependency Graphs to be verified easier as a harness for AI models and tools in mathematics.
 
 ...
 
