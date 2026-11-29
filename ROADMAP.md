@@ -1,6 +1,6 @@
 # Roadmap
 
-This is a document that changes a lot.
+This is the roadmap document that explains what is expected BEFORE each version actually exists.
 
 ## Status Legend
 
