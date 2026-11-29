@@ -19,129 +19,14 @@ It achieves this by grounding every axiom and theorem in a trusted content-addre
 
 ## Methodologies
 
-This section explains how Acrithis will work.
-In the case of confusion with wording, please check `Glossary.md`
+The idea is to split up a proof into a set of dependencies in Lean into a Merkle Dependency Graph.
 
-Acrithis invokes multiple independent AI agents for writing `Lean4` proof scripts and reviewing them.
-And then places these results in a database. Allowing models to pull from this database for any reason.
+This splits up into three kinds of vertices, theorems, axioms, and definitions.
 
-This creates a trustable (and human-reviewed) single-source-of-truth, lessening hallucinations.
+Definitions are like refinement/liquid types, sometimes full Martin-Löf types.
+Theorems are Lean programs, and axioms are postulated terms (this is the right term, I believe).
 
-### LLM Agents:
-
-Acrithis will have the optional functinality to invoke AI agents to do the proofs, with prompts and integrations to specific models built-in. However, this is not the main function of Acrithis, as it's primarily a database.
-
-Acrithis first invokes AI agents for planning how to prove a theorem in a _graph-of-thought_ like structure, this is done with the goal of going to the lowest possible layer of proofs (axioms).
-The results from these AI agents are to be checked by independent AI agents and validated.
-
-Once the graph-of-thought has been determined, Acrithis will invoke another layer of AI agents for translating the graph-of-thought into an indexed linear set of axioms/postulates, definitions (axiomatic), conjectures, lemmas, propositions, theorems, and corollaries.
-
-The modes'll define these in LaTeX and write their dependencies underneath.
-
-Then, Acrithis will invoke another layer of agents for placing these LaTeX axioms and theorems into `Lean4` proofs. If the axiom or theorem already exists in the `store` (explained in the last section), it'll simply point to that address.
-
-### Storing the Lean4 Proofs:
-
-Proofs that are to be inserted as nodes are going to be defined as nodes per the schemas defined in <a href="./docs/Schema.md">./docs/Schema</a>
-
-Then they'll be compiled into a JSON file per <a href="./docs/JSON.md">./docs/JSON</a>
-
-These JSON files will then be read and their data will be saved as a node in the database.
-The JSON files can be later used as a backup for whatever needs to be done.
-
-### Validation:
-
-Then, the `validation` program will go through the list of derivations, and determine if the derivation results in a correct `Lean4` proof.
-
-If anything fails here, it'll be logged, and the process will be repeated in a manner that lets the agents re-use many of the previously correct proofs. Thus saving on token usage.
-
-### Store
-
-The proofs themselves will be stored in an immutable, content-addressed format where:
-
-- Content determines address (hash)
-- Existing copies cannot be modified by LLMs
-- Dependencies form a direct acyclic Merkle graph
-
-#### Human-verified Chunks
-
-The database itself will be shipped by default with many axioms in many areas of mathematics, various foundational theorems, lemmas, and proofs.
-And common proof strategies.
-
-This ensures the models have a human-verified truth layer for many things that they'll need to be defining.
-Humans can add more things by hand as well, ensuring that the model only has to prove things that haven't yet been proven.
-
-(There will also be a WebUI that'll make it easy to read, verify, and modify these programs as a human)
-
-#### Hashing
-
-The hash will be generated using BLAKE3.
-
-As recall: AI Generated LaTeX Proof -> AI Generated Lean Proof -> JSON IR -> Acrithis Store Object (ASO).
-
-#### Nodes and Artifacts
-
-Nodes'll contain multiple fields:
-
-- id: the string hash
-- name: string
-- type: enum: axiom, definition, lemma, theorem, corollary, conjecture
-- statement_text: string
-- lean_source: string
-- latex_statement: string
-- json_ir: string
-- dependencies: array\<\{hash and role (import, uses_axiom, uses_lemma, etc...)\}\>
-- closure_depth: int distance to the deepest dependency
-- options: lean options (like maxHeartbeats)
-- trust_level: enum: axiom, human_verified, machine_verified, conjecture, unverified
-- validation_status: enum: pending, passed, failed, skipped, errored
-- validation_log: string (lean4checker, axiom checks, acrithis checking script output)
-- has_sorry: bool
-- created_at: timestamptz
-- created_by: string
-- agent_model: Maybe string
-- prompt_hash: the prompt as a hash
-- reviewer_signatures: signatures from humans that verified the proofs (the more signatures that one has, the higher its chance of being used in a proof) (this will not apply to axioms, as they are always seen as correct).
-- olean: path pointing to binary file for lean
-- store_path: path to the object in the store
-- size_bytes: bigint
-- full_prompt_history: string, describes all prompts, all thought processes, and the multiple AI models (outputs from all of them) on the path to creating this node.
-- tags: string (combinatorics, linear algebra, abstract algebra, category theory, etc...)
-- search_vector: tsvector, full-text search index of the name and statement
-- expr: lean kernel-level expression
-
-#### SQLite
-
-The actual database behind the store will be SQLite.
-The Merkle DAG will be mapped to this database.
-Objects'll point to the store folder (say `./acrithis/store`) that contains the proofs in a nix like format: `./acrithis/store/a1b2c3d4/meta.json` alongside the lean `./acrithis/store/a1b2c3d4/source.lean`.
-There will also be a `./acrithis/store/a1b2c3d4/doc.tex` for the LaTeX proof itself.
-
-#### Acyclicity
-
-SQLite itself does not guarantee acyclicity, but this is necessary for proofs to work, and for the hashing and IR system to not break.
-As such, Acrithis'll use an algorithm for every object added to the store. If a cycle emerges, it will not be allowed and will be flagged as an error.
-
-#### Web UI
-
-There will be a Web UI provided by Acrithis to allow for humans to add, remove, and otherwise manage the store.
-This includes but is not limited to:
-
-- Adding theorems
-- Adding proofs
-- Verifying proofs
-- Managing AI Models
-- Plugging in AI Models
-- Checking logs
-- Changing prompts
-- etc...
-
-#### Access/Permission Control
-
-Acrithis store will have different privileges for different users.
-Any MCP based communication, for AI models, will be strictly limited to Append-Only and Read-Only permissions.
-
-The strict privilege separation'll help avoid rogue AI agents damaging aspects of the database.
+...
 
 ## COPYRIGHT NOTE:
 
