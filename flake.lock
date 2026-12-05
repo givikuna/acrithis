@@ -76,6 +76,21 @@
         "type": "github"
       }
     },
+    "mk-script": {
+      "locked": {
+        "lastModified": 1796506599,
+        "narHash": "sha256-m2k8OufQJunzcxLgO/zm8d4Sws7DOE55Zy9s9UcMs9M=",
+        "owner": "givikuna",
+        "repo": "nix-mkScript",
+        "rev": "78cdf76cbd6b7aeda4a96d7c349c8e188be641a6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "givikuna",
+        "repo": "nix-mkScript",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1790463110,
@@ -128,6 +143,7 @@
         "fenix": "fenix",
         "flake-utils": "flake-utils",
         "lean4-nix": "lean4-nix",
+        "mk-script": "mk-script",
         "nixpkgs": "nixpkgs_2"
       }
     },

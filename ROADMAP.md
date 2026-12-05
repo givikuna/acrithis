@@ -22,6 +22,7 @@ This is the roadmap document that explains what is expected BEFORE each version 
     - [ ] Has a proper Schema system
 - [ ] Design basic Acrithis CLI
 - [ ] Integrate all of these systems
+- [ ] Integrate <a href="https://github.com/tonyd33/editorenv">editorenv</a> for editor config
 
 ## v0.0.2.x 🔵
 

@@ -10,6 +10,8 @@
 
     lean4-nix.url = "github:lenianiva/lean4-nix";
     lean4-nix.inputs.nixpkgs.follows = "nixpkgs";
+
+    mk-script.url = "github:givikuna/nix-mkScript";
   };
 
   outputs =
@@ -19,6 +21,7 @@
       fenix,
       flake-utils,
       lean4-nix,
+      mk-script,
     }:
     flake-utils.lib.eachDefaultSystem (system: {
       devShells.default =
@@ -30,6 +33,7 @@
               (lean4-nix.readToolchainFile ./lean-toolchain)
             ];
           };
+          mkScript = mk-script.lib.mkScript pkgs { };
         in
         pkgs.mkShell {
           buildInputs =
@@ -63,6 +67,10 @@
               sqlite
               sqls
               sql-formatter
+
+              marp-cli
+
+              (mkScript "mkMarp" "./scripts/mkMarp.sh")
             ];
 
           shellHook = ''

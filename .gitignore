@@ -3,3 +3,9 @@
 
 # Added by cargo
 /target
+
+# aigest
+aigest-*.xml
+
+# vscode
+.vscode/settings.json

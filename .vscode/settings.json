@@ -3,6 +3,7 @@
         "Acri",
         "Acrithis",
         "Acyclicity",
+        "aigest",
         "binop",
         "chrono",
         "Deque",
@@ -11,6 +12,7 @@
         "discrim",
         "ECFG",
         "ECNF",
+        "editorenv",
         "EGRF",
         "EHASH",
         "ENFD",
@@ -25,6 +27,7 @@
         "leanc",
         "leanprover",
         "lenianiva",
+        "marp",
         "Merkle",
         "nixfmt",
         "olean",
@@ -44,10 +47,5 @@
         "Untimed",
         "Warframe",
         "wyrten"
-    ],
-
-    "rust-analyzer.server.path": "rust-analyzer",
-    "rust-analyzer.check.command": "clippy",
-    "rust-analyzer.testExplorer": true,
-    "rust-analyzer.restartServerOnConfigChange": true
+    ]
 }

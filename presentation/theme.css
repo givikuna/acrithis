@@ -1,0 +1,149 @@
+@import "default";
+
+section {
+    background-color: #282828;
+    color: #d4be98;
+    font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+    font-size: 28px;
+    line-height: 1.45;
+    padding: 60px 70px;
+    letter-spacing: 0.01em;
+
+    justify-content: flex-start;
+    align-content: flex-start;
+}
+
+h1 {
+    color: #ea6962;
+}
+h2 {
+    color: #e78a4e;
+}
+h3 {
+    color: #a9b665;
+}
+h4 {
+    color: #89b482;
+}
+h5 {
+    color: #7daea3;
+}
+h6 {
+    color: #d3869b;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 0.35em 0 0.35em;
+}
+
+h1 {
+    font-size: 2.1em;
+}
+h2 {
+    font-size: 1.7em;
+}
+h3 {
+    font-size: 1.4em;
+}
+h4 {
+    font-size: 1.2em;
+}
+h5 {
+    font-size: 1.05em;
+}
+h6 {
+    font-size: 0.95em;
+}
+
+strong {
+    color: #ea6962;
+    font-weight: 700;
+}
+em {
+    color: #e78a4e;
+    font-style: italic;
+}
+
+a {
+    color: #7daea3;
+    text-decoration: none;
+    border-bottom: 1px solid #7daea3;
+}
+
+ul,
+ol {
+    padding-left: 1.3em;
+}
+li::marker {
+    color: #a9b665;
+}
+
+code {
+    background-color: #3c3836;
+    color: #d3869b;
+    border-radius: 4px;
+    padding: 0.08em 0.35em;
+    font-family: "JetBrains Mono", "Fira Code", monospace;
+    font-size: 0.88em;
+}
+
+pre {
+    background-color: #3c3836;
+    border-left: 4px solid #7daea3;
+    border-radius: 6px;
+    padding: 14px 18px;
+    overflow: auto;
+    font-size: 0.82em;
+    line-height: 1.4;
+}
+pre code {
+    background: none;
+    padding: 0;
+    color: #d4be98;
+}
+
+blockquote {
+    border-left: 4px solid #89b482;
+    color: #bdaa88;
+    margin: 0.6em 0;
+    padding: 0.1em 1em;
+    background: rgba(137, 180, 130, 0.06);
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 0.85em;
+}
+th {
+    color: #e78a4e;
+    border-bottom: 2px solid #504945;
+    padding: 6px 10px;
+    text-align: left;
+}
+td {
+    border-bottom: 1px solid #3c3836;
+    padding: 6px 10px;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #504945;
+    margin: 1.2em 0;
+}
+
+section::after {
+    color: #7f7667;
+    font-size: 0.7em;
+}
+
+section.lead h1 {
+    font-size: 2.4em;
+}
