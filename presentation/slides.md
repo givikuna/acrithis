@@ -73,30 +73,45 @@ theorem twelve_divides_square_implies_twelve_divides_number (n : ℤ) :
 
 ---
 
-## Smarter Lumo?
+## Smarter than Lumo?
 
 - This version of Lumo clearly isn't well trained enough on things like this.
-- Let's see what happens if we use a better version of Lumo.
-- Let's ask `Proton Lumo 2.0 Lite`:
-    - Prove concisely that for every integer $n\geq2$, $2^n-1$ does not divide $3^n-1$. Cite standard theorems or lemmas to keep the proof brief.
+- Let's see what happens if we use a better model.
+- Let's ask `DeepSeek` (with `DeepThink` and `Search` off):
+    - Prove concisely that in any finite simple graph where every pair of vertices has exactly one common neighbor, there must be a vertex adjacent to all other vertices. Cite standard lemmas or theorems to keep the proof brief.
 
 ---
 
-## Proton Lumo 2.0 Lite
+<!--
+DeepSeek's Proof
+-->
 
-- Suppose $2^n-1\mid3^n-1$ for some $n\ge2$.
-- Let $p$ be the smallest prime divisor of $n$. Since $2^n-1$ is odd, $p$ is odd.
-- Since $p\mid2^n-1$, we have $2^n\equiv1\pmod p$. Also $2^n-1\mid3^n-1$ gives $3^n\equiv1\pmod p$.
-- By the order of divisibility theorem (multiplicative order $ord_p(d)$ divides any exponent fixing $a^k\equiv1$), $ord_p(3)\mid n$.
-- By Fermat's little theorem, $ord_p(3)\mid p-1$. Hence $\text{ord}_p(3)|\gcd(n,p-1)$.
-- Now every prime factor of $n$ is $\geq p$, by minimality of $p$, while $p\not\mid p-1$, so $\gcd(n,p-1)=1$. Therefore $ord_p(3)=1$, i.e. $3\equiv 1\pmod p$, so, $p\mid 2$. But $p$ is odd.
-- Contradiction therefore the statement is true.
+![w:600](img/dsf1.png) ![w:600](img/dsf2.png)
+
+<style scoped>
+p {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+}
+</style>
 
 ---
 
-## Lumo's Mistakes (Again)
+<!--
+DeepSeek's Citations
+-->
 
-- TO-DO
+![w:1200](img/dsf3.png)
+
+---
+
+## DeepSeek's Mistakes
+
+- The Bacsó and Tuza (1990) theorem cited by DeepSeek is actually a theorem by Seinsche (1974)
+- Completely different theorems
+- He also assumed that vertices $x$ and $c$ aren't neighbours, and in the next clause said they were.
+- And he never used finiteness in his proof. Thus making his proof incorrect.
 
 ---
 
