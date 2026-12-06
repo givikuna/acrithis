@@ -119,26 +119,36 @@ blockquote {
     background: rgba(137, 180, 130, 0.06);
 }
 
-table {
+section table {
     border-collapse: collapse;
     width: 100%;
     font-size: 0.85em;
-}
-th {
-    color: #e78a4e;
-    border-bottom: 2px solid #504945;
-    padding: 6px 10px;
-    text-align: left;
-}
-td {
-    border-bottom: 1px solid #3c3836;
-    padding: 6px 10px;
+    color: #d4be98;
+    background-color: #3c3836;
+    margin: 0.6em 0;
 }
 
-hr {
-    border: none;
-    border-top: 1px solid #504945;
-    margin: 1.2em 0;
+section table thead,
+section table tbody,
+section table tr,
+section table tr:nth-child(odd),
+section table tr:nth-child(even) {
+    background-color: #3c3836;
+}
+
+section table th,
+section table td {
+    background-color: #3c3836;
+    color: #d4be98;
+    padding: 8px 12px;
+    border: 1px solid #504945;
+}
+
+section table th {
+    color: #e78a4e;
+    font-weight: 700;
+    text-align: left;
+    border-bottom: 2px solid rgb(175, 184, 182);
 }
 
 section::after {

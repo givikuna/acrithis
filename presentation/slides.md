@@ -26,7 +26,7 @@ paginate: true
 
 - Let's try to break `Proton Lumo Apertus`.
 - Let's ask:
-    - Write a short, rigorous proof—and a complete Lean4 proof with no sorry, of the following theorem: For every integer $n$, if $12$ divides $n^2$, then $12$ divides $n$.
+    - Write a short, rigorous proof and a complete Lean4 proof with no sorry, of the following theorem: For every integer $n$, if $12$ divides $n^2$, then $12$ divides $n$.
 
 ---
 
@@ -115,42 +115,76 @@ DeepSeek's Citations
 
 ---
 
-## Lean4
+## Caveats on the Mistakes
 
-- Dependent Type Theory
-- Proofs are programs; the kernel is small and trusted (same as minimizing the number of axioms)
-- Fully formal verification
-- Active ecosystem (`Mathlib`)
+- The models were hindered by lack of ability to search the internet
+- And the models themselves were worse than the frontier models
+- But for complex proofs with large context windows, similar issues would arise in frontier models
+
+---
+
+## Why Lean4?
+
+- Built on Dependent Type Theory
+- Has a small trusted kernel
+- Every step is machine-checked
+- Rich mathematical library (`Mathlib`) and generally a rich ecosystem
+- Turing complete programming language
+
+---
+
+## Issues with Lean4
+
+- Lean4 simply proves the validity of your code
+- It does not check whether it is readable, related to what you're proving, or faithful
+- As such, Lean4 is a verifying tool, but someone must verify the tool itself
 
 ---
 
 ## Curry-Howard Correspondence
 
-- Propositions are Types
-- Proofs are Programs
-- Simplification is Evaluation
+- Logic and programming are two views of the same structure
 
-Might make a table for this.
+| Logic                  | Type Theory   |
+| ---------------------- | ------------- |
+| Proposition/Definition | Type          |
+| Proof                  | Program       |
+| Implication            | Function      |
+| Proof checking         | Type Checking |
 
-Explain what Curry-Howard Correspondence is here.
+- If a Lean program type-checks with no `sorry`, the proof that Lean checked is almost certainly valid.
 
 ---
 
 ## Dependency Graphs
 
-- A graph where `A -> B` means `A depends on B`
-- Roots = Axioms (no dependencies)
-- DAG, not tree (shared subproofs)
+- Are directed graphs where **`A -> B`** means "`A` depends on `B`"
+- They are acyclic (but not necessarily trees)
+- Directed Acyclic Graphs (DAGs)
+- Used in package managers, directory graphs, and more.
 
-(Should probably include an example of both a Tree and a DAG)
+---
+
+## Mapping Proof Concepts to DAGs
+
+| Proof Elements | Logic                   | Type Theory   | DAG                         |
+| -------------- | ----------------------- | ------------- | --------------------------- |
+| Axiom          | Proposition/Definition  | Type          | Base Node (no dependencies) |
+| Definition     | Proposition/Definition  | Type          | Any Node                    |
+| Theorem        | Proof (based on Axioms) | Program       | Any Node                    |
+| \_             | Implication             | Function      | Any Node                    |
+| \_             | Proof checking          | Type Checking | Any Node                    |
+
+(how to incorporate strategies (like by contradiction or pigeonhole principle))
 
 ---
 
 ## Splitting a Proof into a Graph
 
-- Given a proof in natural language, we can split it into lemmas/axioms
-- Each piece becomes a node on this graph
-- Edges are uses between the lemmas
+- Break a monolithic proof into **atomic claims** (lemmas, definitions, axioms)
+- Each atomic claim becomes a **node**
+- Each citation between claims becomes a **directed edge**
+- Reviewing one giant 300-line proof becomes reviewing small, isolated nodes
 
 ---
 
@@ -253,8 +287,8 @@ Explain what Curry-Howard Correspondence is here.
 ## Tooling
 
 - AI
-    - Proton Lumo for experiments
-    - DeepSeek for helping me
+    - Proton Lumo and DeepSeek for experiments
+    - Google Gemini for helping
 - Marp
     - For creating the presentation from an `MD` file
 - AIGest
