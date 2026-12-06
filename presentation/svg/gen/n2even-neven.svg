@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 340" width="800" font-family="Roboto Mono, monospace" font-size="16">
+ <defs>
+  <marker id="arr1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+   <path d="M 0 1 L 10 5 L 0 9 z" fill="#7daea3">
+   </path>
+  </marker>
+ </defs>
+ <!-- Top Theorem -->
+ <rect x="245" y="10" width="330" height="52" rx="8" fill="#3c3836" stroke="#ea6962" stroke-width="2.5">
+ </rect>
+ <text x="410" y="34" fill="#ea6962" text-anchor="middle" font-weight="700">
+  Theorem: n² even → n even
+ </text>
+ <text x="410" y="53" fill="#d4be98" text-anchor="middle" font-size="13">
+  depth 2
+ </text>
+ <!-- Middle Layer -->
+ <rect x="40" y="130" width="230" height="52" rx="8" fill="#3c3836" stroke="#d3869b" stroke-width="2">
+ </rect>
+ <text x="155" y="154" fill="#d3869b" text-anchor="middle" font-weight="700">
+  Strategy: Contrapositive
+ </text>
+ <text x="155" y="172" fill="#d4be98" text-anchor="middle" font-size="13">
+  (¬Q → ¬P) → (P → Q)
+ </text>
+ <rect x="330" y="130" width="230" height="52" rx="8" fill="#3c3836" stroke="#e78a4e" stroke-width="2">
+ </rect>
+ <text x="445" y="154" fill="#e78a4e" text-anchor="middle" font-weight="700">
+  Lemma: n odd → n² odd
+ </text>
+ <text x="445" y="172" fill="#d4be98" text-anchor="middle" font-size="13">
+  (2k+1)² = 2(2k²+2k)+1
+ </text>
+ <rect x="605" y="130" width="185" height="52" rx="8" fill="#3c3836" stroke="#a9b665" stroke-width="2">
+ </rect>
+ <text x="697" y="154" fill="#a9b665" text-anchor="middle" font-weight="700">
+  Def: Even / Odd
+ </text>
+ <text x="697" y="172" fill="#d4be98" text-anchor="middle" font-size="13">
+  depth 0
+ </text>
+ <!-- Base Layer -->
+ <rect x="40" y="260" width="230" height="52" rx="8" fill="#3c3836" stroke="#89b482" stroke-width="2">
+ </rect>
+ <text x="155" y="284" fill="#89b482" text-anchor="middle" font-weight="700">
+  Axiom: Excluded Middle
+ </text>
+ <text x="155" y="302" fill="#d4be98" text-anchor="middle" font-size="13">
+  P ∨ ¬P (depth 0)
+ </text>
+ <rect x="330" y="260" width="230" height="52" rx="8" fill="#3c3836" stroke="#89b482" stroke-width="2">
+ </rect>
+ <text x="445" y="284" fill="#89b482" text-anchor="middle" font-weight="700">
+  Axioms: Integer Ring
+ </text>
+ <text x="445" y="302" fill="#d4be98" text-anchor="middle" font-size="13">
+  comm, assoc, distrib
+ </text>
+ <!-- Edges (dependent -&gt; dependency) -->
+ <line x1="330" y1="62" x2="175" y2="128" stroke="#7daea3" stroke-width="2" marker-end="url(#arr1)">
+ </line>
+ <line x1="420" y1="62" x2="440" y2="128" stroke="#7daea3" stroke-width="2" marker-end="url(#arr1)">
+ </line>
+ <line x1="510" y1="62" x2="670" y2="128" stroke="#7daea3" stroke-width="2" marker-end="url(#arr1)">
+ </line>
+ <line x1="155" y1="182" x2="155" y2="258" stroke="#7daea3" stroke-width="2" marker-end="url(#arr1)">
+ </line>
+ <line x1="445" y1="182" x2="445" y2="258" stroke="#7daea3" stroke-width="2" marker-end="url(#arr1)">
+ </line>
+ <line x1="560" y1="156" x2="602" y2="156" stroke="#7daea3" stroke-width="2" marker-end="url(#arr1)">
+ </line>
+</svg>

@@ -70,7 +70,10 @@
 
               marp-cli
 
+              pup
+
               (mkScript "mkMarp" "./scripts/mkMarp.sh")
+              (mkScript "mkSvg" "./scripts/mkSvg.nu")
             ];
 
           shellHook = ''

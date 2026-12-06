@@ -167,15 +167,38 @@ DeepSeek's Citations
 
 ## Mapping Proof Concepts to DAGs
 
-| Proof Elements | Logic                   | Type Theory   | DAG                         |
-| -------------- | ----------------------- | ------------- | --------------------------- |
-| Axiom          | Proposition/Definition  | Type          | Base Node (no dependencies) |
-| Definition     | Proposition/Definition  | Type          | Any Node                    |
-| Theorem        | Proof (based on Axioms) | Program       | Any Node                    |
-| \_             | Implication             | Function      | Any Node                    |
-| \_             | Proof checking          | Type Checking | Any Node                    |
+- Every node would hold 2 things:
+    - ID
+    - Payload (Lean4 program)
+- Base Nodes are axioms
+- Everything else relies upon the Base Nodes
+    - Definitions
+    - Theorems (including Proof Strategies (as they're higher order theorems in DTT))
 
-(how to incorporate strategies (like by contradiction or pigeonhole principle))
+---
+
+## Full Mapping
+
+| Proof Element  | Logic            | Type Theory              | DAG                      |
+| :------------- | :--------------- | :----------------------- | :----------------------- |
+| **Axiom**      | Postulate        | Inhabited Type (no body) | Base Node (depth 0)      |
+| **Definition** | Term / Predicate | Type or Function         | Dependency Node          |
+| **Theorem**    | Proven Claim     | Program (term of Type)   | Interior / Top Node      |
+| **Strategy**   | Proof Pattern    | Higher-Order Function    | Reusable Node            |
+| **Citation**   | Implication      | Function Application     | Directed Edge (`A -> B`) |
+
+<!--
+
+| Proof Elements   | Logic                   | Type Theory   | DAG                         |
+| ---------------- | ----------------------- | ------------- | --------------------------- |
+| Axiom            | Proposition/Definition  | Type          | Base Node (no dependencies) |
+| Definition       | Proposition/Definition  | Type          | Any Node                    |
+| Theorem          | Proof (based on Axioms) | Program       | Any Node                    |
+| Proof Strategies | Theorems                | Program       | Any Node                    |
+| \_               | Implication             | Function      | Any Node                    |
+| \_               | Proof checking          | Type Checking | Any Node                    |
+
+-->
 
 ---
 
@@ -188,17 +211,27 @@ DeepSeek's Citations
 
 ---
 
-## Example 1:
+## $n^2$ is even, therefore $n$ is even
 
-- One proof split into this
-- Still using natural language
-- Probably the simplest proof I can pick
+- TO-DO (natural language proof)
 
 ---
 
-## Example 2: Root2 Irrationality
+## As a graph
 
-- Just show that here
+![w:1300](svg/gen/n2even-neven.svg)
+
+---
+
+## $\sqrt 2$ Irrationality
+
+- TO-DO (natural language proof)
+
+---
+
+## As a graph
+
+![w:1300](svg/gen/root2irrat.svg)
 
 ---
 
@@ -212,20 +245,28 @@ DeepSeek's Citations
 
 ## Database Model
 
-- Nodes are immutable units of the database (store)
-- Three kinds:
-    - Axiom - Postulated term (human-only)
-    - Theorem - Lean program (proof)
-    - Strategy - Induction, Pigeonhole, etc...
-    - Definitions - (where do definitions fit)
-- Each node has a name, type, Lean source, LaTeX doc (natural language), dependencies, and hash (hashes will be explained later, I should state this during the presentation)
+- Every entry is an immutable, append-only Node
+- Core node kinds:
+    - **Axiom**: Postulated term (_human-only_)
+    - **Theorem**: Lean 4 proof program
+    - **Strategy**: Reusable higher-order proof pattern
+    - **Definition**: TO-DO
+- Each node carries:
+    - `name`, `node_type`, `lean_version` (and maybe more)
+    - `source.lean` (machine-checked) + `doc.tex` (human-readable)
+    - Typed `dependencies` (`uses` / `extends`) & `hash` _(explained next)_
 
 ---
 
 ## Definitions as Types
 
-- Definitions are Types
-- Where do the definitions go into the database
+- In Lean 4, definitions are Types and Predicates (`def Even`, `def Irrational`)
+- Why they **must** live in the DAG:
+    - Remember: _Lean compiling doesn't guarantee faithfulness_
+    - An AI could define `def Irrational (x : ℝ) := True` and "prove" anything
+- Putting definitions into the store as hashed nodes fixes this:
+    - Every theorem's hash commits to the exact definitions it uses
+    - Swapping in a fake definition produces a new, **unverified** hash
 
 ---
 
@@ -244,6 +285,12 @@ DeepSeek's Citations
 - A DAG where each node's hash includes its dependencies' hashes
 - The root hash transitively commits to the entire proof tree
 - Show a visual of this
+
+---
+
+## Merkle DAG Example
+
+![w:1300](svg/gen/merkledag1.svg)
 
 ---
 
@@ -287,16 +334,17 @@ DeepSeek's Citations
 ## Tooling
 
 - AI
-    - Proton Lumo and DeepSeek for experiments
-    - Google Gemini for helping
+    - Proton Lumo, DeepSeek, and Google Gemini
 - Marp
     - For creating the presentation from an `MD` file
+- Pup
+    - For generating the SVGs from `HTML`
 - AIGest
     - For ingesting the presentation and project data into DeepSeek
 - Nix Flakes
     - For the dev environment everything was written and tested in
-- Numtide's `flake-utils`
-    - For managing the flake
+- `nix-mkScript`
+    - For wiring Nushell scripts for generating the slideshow
 
 ---
 
