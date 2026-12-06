@@ -213,7 +213,13 @@ DeepSeek's Citations
 
 ## $n^2$ is even, therefore $n$ is even
 
-- TO-DO (natural language proof)
+- Thm: For any $n\in\mathbb Z$, if $n^2$ is even, then $n$ is even.
+- Contrapositive: if $n$ is odd, then $n^2$ is odd.
+- Suppose $n$ is odd. Then $n=2k+1$ for some $k\in\mathbb Z$.
+- $n^2=(2k+1)^2=4k^2+4k+1=2(2k^2+2k)+1$
+- Since $2k^2+2k\in\mathbb Z$, $n^2$ is odd.
+- By contraposition, $n^2$ being even implies $n$ is even.
+- $\blacksquare$.
 
 ---
 
@@ -225,7 +231,14 @@ DeepSeek's Citations
 
 ## $\sqrt 2$ Irrationality
 
-- TO-DO (natural language proof)
+- Thm: $\sqrt2$ cannot be written as a ratio of integers.
+- For the sake of contradiction assume $\sqrt2=\frac pq$ in lowest terms ($\gcd(p,q)=1$) where $p,q\in\mathbb Z$.
+- Squaring gives $p^2=2q^2$, so $p=2k$ for some $k\in\mathbb Z$.
+- Substituting gives $4k^2=2q^2\implies q^2=2k^2$.
+- Because $n^2$ is even means $n$ is even, $q$ is even (re-used the first example).
+- Both $p$ and $q$ are divisible by $2$, thus $\gcd(p,q)=2$, which is a contradiction.
+- Therefore, $\sqrt2$ is irrational.
+- $\blacksquare$.
 
 ---
 
@@ -237,9 +250,11 @@ DeepSeek's Citations
 
 ## Automation
 
-- An LLM can produce a proof
-- It can then split it into natural language nodes
-- Then add to each node a Lean proof
+- Hand-graphing toy proofs is easy.
+- But large proofs can span **hundreds of lemmas**
+- An LLM can draft the proof, break it into atomic claims, and formalize each node in Lean4.
+- Notice what happened in Example 2: `n² even → n even` was reused, not reproven.
+- To make reuses trustworthy across AI runs, we need a verifiable database.
 
 ---
 
@@ -248,13 +263,12 @@ DeepSeek's Citations
 - Every entry is an immutable, append-only Node
 - Core node kinds:
     - **Axiom**: Postulated term (_human-only_)
+    - **Definition**: Named type, predicate, or term (`Even`, `Irrational`)
     - **Theorem**: Lean 4 proof program
     - **Strategy**: Reusable higher-order proof pattern
-    - **Definition**: TO-DO
 - Each node carries:
-    - `name`, `node_type`, `lean_version` (and maybe more)
     - `source.lean` (machine-checked) + `doc.tex` (human-readable)
-    - Typed `dependencies` (`uses` / `extends`) & `hash` _(explained next)_
+    - Typed `dependencies` (`uses` / `extends`), `lean_version`, and `hash`
 
 ---
 
@@ -270,21 +284,41 @@ DeepSeek's Citations
 
 ---
 
+## Example of a Proof as a Node in JSON
+
+```json
+{
+    "name": "n2_even_imp_n_even",
+    "node_type": "theorem",
+    "lean_version": "leanprover/lean4:v4.16.0",
+    "lean_source": "theorem n2_even_imp_n_even (n : ℤ) ...",
+    "doc_tex": "If $n^2$ is even, then $n$ is even...",
+    "dependencies": [
+        { "to_hash": "7c9e...", "role": "uses" },
+        { "to_hash": "4e11...", "role": "uses" }
+    ],
+    "trust_level": "unverified"
+}
+```
+
+---
+
 ## Hashing a Node
 
-- What a hash is
-- How a node can he hashed
-- What a hash means for hte node
-- Same content -> Same Hash -> Same Location -> Deduplication
-- Inspired by the Nix store
+- A cryptographic hash (`BLAKE3`) fingerprints a node's exact semantic content:
+    - `name`, `node_type`, `lean_version`, `source.lean`, `doc.tex`, and sorted dependencies
+- Storage metadata (`created_at`, `created_by`, `tags`) is excluded from this
+- Same mathematical content $\implies$ **same hash** $\implies$ **same path**:
+    - `store/<aa>/<full-hash>/`
+- Directly inspired by the Nix store - identical subproofs deduplicate automatically
 
 ---
 
 ## Merkle DAG
 
 - A DAG where each node's hash includes its dependencies' hashes
-- The root hash transitively commits to the entire proof tree
-- Show a visual of this
+- Changing any leaf (an axiom or definition) cascades upward, changing every hash above it
+- A theorem's single hash transitively commits to its entire proof tree
 
 ---
 
@@ -296,10 +330,10 @@ DeepSeek's Citations
 
 ## The Merkle Property Consequences
 
-- Tamper-evidence
-- Deduplication
-- Content-addressed lookup
-- Partial verification
+- **Tamper-evidence**: alter any ancestor, and the top theorem's hash breaks immediately
+- **Deduplication**: independent proofs of the same lemma collapse into one stored node
+- **Content-addressed lookup**: $O(1)$ fetch at `store/<aa>/<hash>/`
+- **Partial verification**: verifying a theorem only requires its local transitive closure
 
 ---
 
@@ -308,26 +342,41 @@ DeepSeek's Citations
 - To insert `A` depending on `B`, `B`'s hash must exist
 - `A`'s hash depends on `B`'s hash
 - So `B` cannot later depend on `A` without changing `A`'s hash -> circular
-- The circular-hash paradox might want to be shown here
+- A cycle requires a circular hash, which is impossible without a hashing algorithm collision
+
+---
+
+![w:1300](svg/gen/circhashpar.svg)
 
 ---
 
 ## The Harness
 
-- Model produces a proof
-- Splits it into nodes (natural language first)
-- Formalizes each lemma/axiom into Lean4
-- Looks up if an identical node exists in teh store
-- Then we get two kinds of nodes: New Nodes and Known Nodes
+- Model generates a proof and decomposes it into atomic natural-language nodes
+- Formalizes each node into Lean 4 (`source.lean` + `doc.tex`)
+- So we get two kinds of nodes after each proof:
+    - **Known Nodes**: hash matches an existing verified node
+    - **New Nodes**: Hash not in the store (inserts as `unverified`)
+
+---
+
+## Caveat about New Nodes
+
+- **Known Nodes** can get marked as **New Nodes** if its `source.lean` or `doc.tex` are slightly different (even if they do the same thing)
+- As such, an LLM or a human would have to find that out in the database
+- For this, we would allow an MCP server (and a GUI for humans) for searching through the database
+- Given tools for seeing if any node can be re-used rather than making a new node (to avoid duplication further)
 
 ---
 
 ## The Human Verification
 
-- The whole DAG for a proof can be shown in a GUI
-- A human could verify the nodes one at a time (atomic)
-- AI can verify other AI's nodes (as a first pass)
-- Only humans can mark `HumanVerified` or add axioms
+- The full proof DAG renders in a GUI with **Known** vs **New** nodes highlighted
+- Humans only audit the small isolated set of new nodes (never monoliths)
+- Other AI models can run a first-pass semantic check on `doc.tex` vs `source.lean`, and also compare to existing nodes
+- Privilege Separation
+    - AI can only append `unverified` theorems and strategies
+    - Only humans can add `Axiom` nodes or promote a node to `verified`
 
 ---
 
@@ -343,8 +392,8 @@ DeepSeek's Citations
     - For ingesting the presentation and project data into DeepSeek
 - Nix Flakes
     - For the dev environment everything was written and tested in
-- `nix-mkScript`
-    - For wiring Nushell scripts for generating the slideshow
+- Nushell
+    - For automating the actual `marp` and `pup` pipeline for the slideshow
 
 ---
 

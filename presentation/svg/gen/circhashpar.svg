@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 300" width="800" font-family="Roboto Mono, monospace" font-size="15">
+ <defs>
+  <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+   <path d="M 0 1 L 10 5 L 0 9 z" fill="#ea6962">
+   </path>
+  </marker>
+ </defs>
+ <!-- Node A -->
+ <rect x="30" y="95" width="310" height="84" rx="8" fill="#3c3836" stroke="#e78a4e" stroke-width="2.5">
+ </rect>
+ <text x="185" y="127" fill="#e78a4e" text-anchor="middle" font-weight="700">
+  Node A [hash_A]
+ </text>
+ <text x="185" y="156" fill="#d3869b" text-anchor="middle" font-size="13">
+  BLAKE3(body_A ∥ hash_B)
+ </text>
+ <!-- Node B -->
+ <rect x="480" y="95" width="310" height="84" rx="8" fill="#3c3836" stroke="#7daea3" stroke-width="2.5">
+ </rect>
+ <text x="635" y="127" fill="#7daea3" text-anchor="middle" font-weight="700">
+  Node B [hash_B]
+ </text>
+ <text x="635" y="156" fill="#d3869b" text-anchor="middle" font-size="13">
+  BLAKE3(body_B ∥ hash_A)
+ </text>
+ <!-- Top Dependency Arrow (A -&gt; B) -->
+ <path d="M 185 95 Q 410 15 635 91" fill="none" stroke="#ea6962" stroke-width="2.5" stroke-dasharray="7,4" marker-end="url(#arr-red)">
+ </path>
+ <text x="410" y="38" fill="#d4be98" text-anchor="middle" font-size="13">
+  A depends on B (needs hash_B)
+ </text>
+ <!-- Bottom Dependency Arrow (B -&gt; A) -->
+ <path d="M 635 179 Q 410 259 185 183" fill="none" stroke="#ea6962" stroke-width="2.5" stroke-dasharray="7,4" marker-end="url(#arr-red)">
+ </path>
+ <text x="410" y="252" fill="#d4be98" text-anchor="middle" font-size="13">
+  B depends on A (needs hash_A)
+ </text>
+ <!-- Red X Paradox Badge -->
+ <circle cx="410" cy="137" r="28" fill="#3c3836" stroke="#ea6962" stroke-width="3">
+ </circle>
+ <line x1="397" y1="124" x2="423" y2="150" stroke="#ea6962" stroke-width="4" stroke-linecap="round">
+ </line>
+ <line x1="423" y1="124" x2="397" y2="150" stroke="#ea6962" stroke-width="4" stroke-linecap="round">
+ </line>
+ <!-- Caption -->
+ <text x="410" y="288" fill="#ea6962" text-anchor="middle" font-size="13" font-weight="700">
+  Neither hash can be computed first — cycles are structurally impossible
+ </text>
+</svg>
