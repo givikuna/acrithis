@@ -1,9 +1,11 @@
 @import "default";
+@import url("https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap");
 
 section {
     background-color: #282828;
     color: #d4be98;
-    font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+    /* font-family: "Inter", "Helvetica Neue", Arial, sans-serif; */
+    font-family: "Roboto Mono", monospace;
     font-size: 28px;
     line-height: 1.45;
     padding: 60px 70px;

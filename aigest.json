@@ -1,4 +1,9 @@
 {
+    "ext": {
+        "png": {
+            "ignore": true
+        }
+    },
     "profiles": {
         "present": {
             "includeOnly": {
