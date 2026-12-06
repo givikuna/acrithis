@@ -1,4 +1,5 @@
 *.tnix linguist-language=Nix
+*.tynix linguist-language=Nix
 
 *.conf linguist-language=INI
 
@@ -11,3 +12,5 @@
 *.json linguist-detectable=false
 
 *.css linguist-detectable=true
+
+*.html linguist-detectable=true
