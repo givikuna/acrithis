@@ -188,10 +188,8 @@ So, it comes out to be true.
 
 - **Autoformalization**: translating informal natural-language math into formal code (e.g., Lean 4)
 - **Drift**: occurs when the formal statement silently diverges from the mathematical intent
-- Two failure modes we just saw:
-    - **Hallucinated proof** (Lumo): invents lemmas, fails to compile
-    - **Useless compilation** (DeepSeek): compiles cleanly, but proves a trivial or altered claim
-- Drift is the harder danger — the kernel stays green while the math is wrong
+    - **Hallucinated proof** (Lumo): fails to compile
+    - **Useless compilation** (DeepSeek): compiles cleanly, but means nothing
 
 ---
 
@@ -297,8 +295,7 @@ So, it comes out to be true.
 
 - Break a monolithic proof into **atomic claims** (lemmas, definitions, axioms)
 - Each atomic claim becomes a **node**
-- Each citation between claims becomes a **directed edge**
-- Reviewing one giant 300-line proof becomes reviewing small, isolated nodes
+- Dependencies and relations becomes **edges**
 
 ---
 
@@ -339,8 +336,7 @@ So, it comes out to be true.
 
 ## Automation
 
-- Hand-graphing toy proofs is easy.
-- But large proofs can span **hundreds of lemmas**
+- Large proofs can span hundreds of lemmas.
 - An LLM can draft the proof, break it into atomic claims, and formalize each node in Lean4.
 - Notice what happened in Example 2: `n² even → n even` was reused, not reproven.
 - To make reuses trustworthy across AI runs, we need a verifiable database.
@@ -362,10 +358,10 @@ So, it comes out to be true.
 
 ## Avoiding Reproving with a Seed
 
-- Starting from an empty store creates a **cold-start problem** — every proof would rebuild basic math from scratch
-- Solution: **seed the database** with a trusted, pre-verified foundation (e.g., core `Mathlib` definitions and theorems)
+- Starting from nothing is inefficient
+- Thus we need a seed (like `Mathlib`) for the database
 - Seeded nodes enter as `verified` with fixed, known hashes
-- Blocks definition cheating (like DeepSeek's fake `Real`):
+- Avoids mistakes:
     - Reusing seeded `ℝ` and `Irrational` matches a **known hash**
     - Swapping in a fake definition creates a new, **`unverified` node** flagged for human audit
 
@@ -407,14 +403,24 @@ So, it comes out to be true.
 
 ## Hashing a Node
 
-- A cryptographic hash (`BLAKE3`) fingerprints a node's exact syntactic content:
-    - `node_type`, `lean_version`, `source.lean`, and sorted dependencies
+- A cryptographic hash (`BLAKE3`) fingerprints a node's exact syntactic (and preferably semantic) content:
+    - `node_type`, `lean_version`, `source.lean` (normalized kernel expression), and sorted dependencies
 - Storage metadata (`name`, `created_at`, `created_by`, `tags`, `trust_level`) is excluded from this
 - `doc.tex` is also excluded from this
 - Same content $\implies$ **same hash** $\implies$ **same path**:
     - `store/<hash>-<name>/`
-- Directly inspired by the Nix store - identical subproofs deduplicate automatically
-- However, different hashes could still be mathematically identical (more on this later).
+- Directly inspired by the Nix store
+- However, different hashes could still be mathematically identical
+
+<style scoped>
+ul {
+  font-size: 0.95em;
+  line-height: 1.45;
+}
+li {
+  margin-bottom: 0.45em;
+}
+</style>
 
 ---
 
@@ -468,7 +474,8 @@ So, it comes out to be true.
 ## Caveat about New Nodes
 
 - **Known Nodes** can get marked as **New Nodes** if their `source.lean` files are slightly different (even if they do the same thing).
-- **Syntactic v.s. structural hashing**: hashing raw `source.lean` can break on various reasons, but hashing a normalized kernel expression (or $\alpha$-equivalent AST) catches trivial rewrites.
+- **Syntactic v.s. structural hashing**: hashing a normalized kernel expression (or $\alpha$-equivalent AST) of `source.lean` catches a lot of differences.
+- But not everything.
 
 ---
 
@@ -488,25 +495,21 @@ So, it comes out to be true.
 
 - **Verification alone isn't enough**
 - **Decompose to audit**
-- **Trust via Merkle hashing**
+- **Trust in Merkle hashing**
 - **Humans stay in control**
-
-<!--
 
 ---
 
 ## Tooling
 
-- AI
-    - For experiments & dev: Proton Lumo, DeepSeek, Google Gemini
 - Marp
     - For creating the presentation from an `MD` file
 - Pup
     - For generating the SVGs from `HTML`
 - Nix Flake
     - For the dev environment everything was written and tested in
-
--->
+- Nushell & BASH
+    - For scripts that generate the PDF
 
 ---
 

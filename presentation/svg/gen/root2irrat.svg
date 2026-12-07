@@ -68,7 +68,7 @@
  <rect x="722" y="272" width="218" height="56" rx="8" fill="#3c3836" stroke="#d3869b" stroke-width="2">
  </rect>
  <text x="831" y="295" fill="#d3869b" text-anchor="middle" font-weight="700">
-  Strategy: Negation
+  Strategy: Contradiction
  </text>
  <text x="831" y="315" fill="#d4be98" text-anchor="middle" font-size="11.5">
   (P → False) → ¬P · no LEM
