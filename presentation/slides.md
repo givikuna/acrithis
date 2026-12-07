@@ -466,9 +466,10 @@ So, it comes out to be true.
 
 ## Caveat about New Nodes
 
-- **Known Nodes** can get marked as **New Nodes** if their `source.lean` files are slightly different (even if they do the same thing)
-- As such, an LLM or a human would have to find that out in the database
-- Given tools and a GUI for this, as well as checking the `doc.tex` to see if the proof makes sense and then reading the `source.lean` to check for autoformalization drifting makes this job easier
+- **Known Nodes** can get marked as **New Nodes** if their `source.lean` files are slightly different (even if they do the same thing).
+- As such, an LLM or a human would have to find that out in the database.
+- Given tools and a GUI for this, as well as checking the `doc.tex` to see if the proof makes sense and then reading the `source.lean` to check for autoformalization drifting makes this job easier.
+- You could also reduce a lean program to its minimal AST to have a higher likelihood of the same mathematical meaning being caught easier. Although this is still not guaranteed
 
 ---
 
