@@ -15,4 +15,4 @@
 
 *.html linguist-detectable=true
 
-*.lean linguist-detectable = true
+*.lean linguist-detectable=true
