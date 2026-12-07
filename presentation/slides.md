@@ -243,7 +243,7 @@ So, it comes out to be true.
 - Are directed graphs where **`A -> B`** means "`A` depends on `B`"
 - They are acyclic (but not necessarily trees)
 - Directed Acyclic Graphs (DAGs)
-- Used in package managers, directory graphs, and more.
+- Used in package managers, directory graphs, ASTs/CSTs, and more.
 
 ---
 
@@ -407,8 +407,8 @@ So, it comes out to be true.
 ## Hashing a Node
 
 - A cryptographic hash (`BLAKE3`) fingerprints a node's exact syntactic content:
-    - `name`, `node_type`, `lean_version`, `source.lean`, and sorted dependencies
-- Storage metadata (`created_at`, `created_by`, `tags`, `trust_level`) is excluded from this
+    - `node_type`, `lean_version`, `source.lean`, and sorted dependencies
+- Storage metadata (`name`, `created_at`, `created_by`, `tags`, `trust_level`) is excluded from this
 - `doc.tex` is also excluded from this
 - Same content $\implies$ **same hash** $\implies$ **same path**:
     - `store/<aa>/<full-hash>/`
@@ -469,7 +469,8 @@ So, it comes out to be true.
 - **Known Nodes** can get marked as **New Nodes** if their `source.lean` files are slightly different (even if they do the same thing).
 - As such, an LLM or a human would have to find that out in the database.
 - Given tools and a GUI for this, as well as checking the `doc.tex` to see if the proof makes sense and then reading the `source.lean` to check for autoformalization drifting makes this job easier.
-- You could also reduce a lean program to its minimal AST to have a higher likelihood of the same mathematical meaning being caught easier. Although this is still not guaranteed
+- You could also reduce a lean program to its normalized kernel expression to have a higher likelihood of the same mathematical meaning being caught easier.
+- Although this is still not guaranteed
 
 ---
 
