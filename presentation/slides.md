@@ -446,7 +446,7 @@ So, it comes out to be true.
 - To insert `A` depending on `B`, `B`'s hash must exist
 - `A`'s hash depends on `B`'s hash
 - So `B` cannot later depend on `A` without changing `A`'s hash -> circular
-- A cycle requires a circular hash, which is impossible without a hashing algorithm collision
+- A cycle is not going to happen without a hashing algorithm collision, which a program can easily detect and stop
 
 ---
 
@@ -468,8 +468,7 @@ So, it comes out to be true.
 
 - **Known Nodes** can get marked as **New Nodes** if their `source.lean` files are slightly different (even if they do the same thing)
 - As such, an LLM or a human would have to find that out in the database
-- For this, we would allow an MCP server (and a GUI for humans) for searching through the database
-- Given tools for seeing if any node can be re-used rather than making a new node (to avoid duplication further)
+- Given tools and a GUI for this, as well as checking the `doc.tex` to see if the proof makes sense and then reading the `source.lean` to check fir autoformalization drifting makes this job easier
 
 ---
 
@@ -479,7 +478,8 @@ So, it comes out to be true.
 - Humans only audit the small isolated set of new nodes (never monoliths)
 - Other AI models can help in verifying things
 - Privilege Separation
-    - AI can only append `unverified` theorems and strategies
+    - AI can only append `unverified` theorems, strategies, and definitions
+    - It can **request** to append axioms
     - Only humans can add `Axiom` nodes or promote a node to `verified`
 
 ---
