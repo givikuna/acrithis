@@ -26,6 +26,7 @@ paginate: true
 - AI Proofs can break
     - Nonexistent Mathlib import
     - Unfaithful Lean proof
+    - An AI could define `def Irrational (x : ℝ) := True` and "prove" anything, despite it not proving anything
 
 - Let's try to break `Proton Lumo Apertus`.
 - Let's ask:
@@ -110,14 +111,16 @@ DeepSeek's Citations
 ![w:1200](img/dsf3.png)
 -->
 
-Citations used:
+"Citations used:
 
 - Diameter $\leq 2$: immediate
 - $P_4$-free: Bacsó-Tuza / standard cograph characterization (a graph is $P_4$-free iff every induced subgraph with $\geq2$ vertices is disconnected or its complement is disconnected)
 - $C_4$-free: unique common neighbour rules out $4$-cycles
 - Trivially perfect graphs = $\{P_4,C_4\}$-free, any every connected trivially perfect graph has a universal vertex (standard; see Golumbic, Algorithmic Graph Theory and Perfect Graphs, or Brandstadt-Le-Spinrad, Graph Classes: A survey).
 
-The desired vertex is the universal guaranteed by the trivially perfect characterization.
+The desired vertex is the universal guaranteed by the trivially perfect characterization."
+
+- DeepSeek's Citations
 
 ---
 
@@ -201,13 +204,13 @@ The desired vertex is the universal guaranteed by the trivially perfect characte
 
 ## Full Mapping
 
-| Proof Element  | Logic            | Type Theory                     | DAG                      |
-| :------------- | :--------------- | :------------------------------ | :----------------------- |
-| **Axiom**      | Postulate        | Type (Postulated Term w/o body) | Base Node (depth 0)      |
-| **Definition** | Term / Predicate | Type or Function                | Dependency Node          |
-| **Theorem**    | Proven Claim     | Program (term of Type)          | Interior / Top Node      |
-| **Strategy**   | Proof Pattern    | Higher-Order Function           | Reusable Node            |
-| **Citation**   | Implication      | Function Application            | Directed Edge (`A -> B`) |
+| Proof Element  | Logic              | Type Theory            | DAG                 |
+| :------------- | :----------------- | :--------------------- | :------------------ |
+| **Axiom**      | Postulate          | Postulated Term        | Base Node (depth 0) |
+| **Definition** | Term / Predicate   | Type or Function       | Node                |
+| **Theorem**    | Proven Claim       | Program (term of Type) | Node                |
+| **Proof**      | Claim Being Proven | Program (term of Type) | Top Node            |
+| **Strategy**   | Proof Pattern      | Higher-Order Function  | Node                |
 
 <!--
 
@@ -241,7 +244,6 @@ The desired vertex is the universal guaranteed by the trivially perfect characte
 - $n^2=(2k+1)^2=4k^2+4k+1=2(2k^2+2k)+1$
 - Since $2k^2+2k\in\mathbb Z$, $n^2$ is odd.
 - By contraposition, $n^2$ being even implies $n$ is even.
-- $\blacksquare$.
 
 ---
 
@@ -251,17 +253,15 @@ The desired vertex is the universal guaranteed by the trivially perfect characte
 
 ---
 
-## $\sqrt 2$ Irrationality
+## $\sqrt{2}$ Irrationality
 
-- Thm: $\sqrt2$ cannot be written as a ratio of integers.
-- For the sake of contradiction assume $\sqrt2=\frac pq$ in lowest terms ($\gcd(p,q)=1$) where $p,q\in\mathbb Z$.
-- Recall, $n^2$ is even $\implies n$ is even.
-- Squaring gives $p^2=2q^2$, so $p=2k$ for some $k\in\mathbb Z$.
-- Substituting gives $4k^2=2q^2\implies q^2=2k^2$.
-- Because $n^2$ is even means $n$ is even, $q$ is even (re-used the first example).
-- Both $p$ and $q$ are divisible by $2$, thus $\gcd(p,q)\geq2$, which is a contradiction.
-- Therefore, $\sqrt2$ is irrational.
-- $\blacksquare$.
+- **Thm:** $\sqrt{2}$ is irrational
+- Assume $\sqrt{2}$ is rational. By lowest terms, $\sqrt{2} = \frac{p}{q}$ with $p, q \in \mathbb{Z}$, $q \neq 0$, and $\gcd(p, q) = 1$.
+- Squaring gives $2 = \frac{p^2}{q^2} \implies p^2 = 2q^2$, so $p^2$ is even.
+- By the previous theorem proven ($n^2 \text{ even} \implies n \text{ even}$), $p$ is even: $p = 2k$ for some $k \in \mathbb{Z}$.
+- Substituting gives $4k^2 = 2q^2 \implies q^2 = 2k^2$, so $q^2$ is even — hence $q$ is even (reusing the same theorem).
+- Now $2 \mid p$ and $2 \mid q$, contradicting $\gcd(p, q) = 1$.
+- Therefore, $\sqrt{2}$ is irrational.
 
 ---
 
@@ -300,7 +300,6 @@ The desired vertex is the universal guaranteed by the trivially perfect characte
 - In Lean 4, definitions are Types and Predicates (`def Even`, `def Irrational`)
 - Why they **must** live in the DAG:
     - Remember: _Lean compiling doesn't guarantee faithfulness_
-    - An AI could define `def Irrational (x : ℝ) := True` and "prove" anything
 - Putting definitions into the store as hashed nodes fixes this:
     - Every theorem's hash commits to the exact definitions it uses
     - Swapping in a fake definition produces a new, **unverified** hash
@@ -331,9 +330,10 @@ The desired vertex is the universal guaranteed by the trivially perfect characte
 - A cryptographic hash (`BLAKE3`) fingerprints a node's exact semantic content:
     - `name`, `node_type`, `lean_version`, `source.lean`, `doc.tex`, and sorted dependencies
 - Storage metadata (`created_at`, `created_by`, `tags`) is excluded from this
-- Same mathematical content $\implies$ **same hash** $\implies$ **same path**:
+- Same content $\implies$ **same hash** $\implies$ **same path**:
     - `store/<aa>/<full-hash>/`
 - Directly inspired by the Nix store - identical subproofs deduplicate automatically
+- However, different hashes could still be mathematically identical (more on this later).
 
 ---
 
@@ -353,7 +353,7 @@ The desired vertex is the universal guaranteed by the trivially perfect characte
 
 ## The Merkle Property Consequences
 
-- **Tamper-evidence**: alter any ancestor, and the top theorem's hash breaks immediately (at rehash)
+- **Tamper-evidence**: alter any dependency, and the top theorem's hash breaks immediately (at rehash)
 - **Deduplication**: proofs of the same lemma (with the same source files) collapse into one stored node
 - **Content-addressed lookup**: $O(1)$ fetch at `store/<aa>/<hash>/`
 
@@ -407,7 +407,7 @@ The desired vertex is the universal guaranteed by the trivially perfect characte
 ## Tooling
 
 - AI
-    - Proton Lumo, DeepSeek, and Google Gemini
+    - For experiments & dev: Proton Lumo, DeepSeek, Google Gemini
 - Marp
     - For creating the presentation from an `MD` file
 - Pup

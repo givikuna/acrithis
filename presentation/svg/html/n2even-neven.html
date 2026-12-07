@@ -1,5 +1,5 @@
 <div style="display:flex; justify-content:center; margin-top:10px;">
-    <svg viewBox="0 0 860 340" width="840" font-family="Roboto Mono, monospace" font-size="14">
+    <svg viewBox="0 0 920 345" width="880" font-family="Roboto Mono, monospace" font-size="13">
         <defs>
             <marker id="arr1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7"
                 orient="auto-start-reverse">
@@ -8,38 +8,52 @@
         </defs>
 
         <!-- Top Layer (depth 2) -->
-        <rect x="255" y="10" width="350" height="54" rx="8" fill="#3c3836" stroke="#ea6962" stroke-width="2.5" />
-        <text x="430" y="33" fill="#ea6962" text-anchor="middle" font-weight="700">Theorem: n² even → n even</text>
-        <text x="430" y="52" fill="#d4be98" text-anchor="middle" font-size="12">depth 2</text>
+        <rect x="265" y="10" width="350" height="54" rx="8" fill="#3c3836" stroke="#ea6962" stroke-width="2.5" />
+        <text x="440" y="33" fill="#ea6962" text-anchor="middle" font-size="14" font-weight="700">Theorem: n² even → n
+            even</text>
+        <text x="440" y="52" fill="#d4be98" text-anchor="middle" font-size="12">depth 2</text>
 
         <!-- Middle Layer (depth 1) -->
-        <rect x="80" y="135" width="270" height="54" rx="8" fill="#3c3836" stroke="#d3869b" stroke-width="2" />
-        <text x="215" y="158" fill="#d3869b" text-anchor="middle" font-weight="700">Strategy: Contrapositive</text>
-        <text x="215" y="177" fill="#d4be98" text-anchor="middle" font-size="12">(¬Q → ¬P) → (P → Q) · depth 1</text>
+        <rect x="25" y="135" width="260" height="54" rx="8" fill="#3c3836" stroke="#d3869b" stroke-width="2" />
+        <text x="155" y="158" fill="#d3869b" text-anchor="middle" font-weight="700">Strategy: Contrapositive</text>
+        <text x="155" y="177" fill="#d4be98" text-anchor="middle" font-size="11.5">(¬Q → ¬P) → (P → Q) · depth 1</text>
 
-        <rect x="430" y="135" width="270" height="54" rx="8" fill="#3c3836" stroke="#e78a4e" stroke-width="2" />
-        <text x="565" y="158" fill="#e78a4e" text-anchor="middle" font-weight="700">Lemma: n odd → n² odd</text>
-        <text x="565" y="177" fill="#d4be98" text-anchor="middle" font-size="12">(2k+1)² = 2(2k²+2k)+1 · depth 1</text>
+        <rect x="310" y="135" width="260" height="54" rx="8" fill="#3c3836" stroke="#e78a4e" stroke-width="2" />
+        <text x="440" y="158" fill="#e78a4e" text-anchor="middle" font-weight="700">Lemma: Parity Dichotomy</text>
+        <text x="440" y="177" fill="#d4be98" text-anchor="middle" font-size="11.5">¬Even(n) ↔ Odd(n) · depth 1</text>
+
+        <rect x="595" y="135" width="260" height="54" rx="8" fill="#3c3836" stroke="#e78a4e" stroke-width="2" />
+        <text x="725" y="158" fill="#e78a4e" text-anchor="middle" font-weight="700">Lemma: n odd → n² odd</text>
+        <text x="725" y="177" fill="#d4be98" text-anchor="middle" font-size="11.5">(2k+1)² = 2(2k²+2k)+1 · depth
+            1</text>
 
         <!-- Base Layer (depth 0) -->
-        <rect x="25" y="270" width="250" height="54" rx="8" fill="#3c3836" stroke="#89b482" stroke-width="2" />
-        <text x="150" y="293" fill="#89b482" text-anchor="middle" font-weight="700">Axiom: Excluded Middle</text>
-        <text x="150" y="312" fill="#d4be98" text-anchor="middle" font-size="12">P ∨ ¬P · depth 0</text>
+        <rect x="25" y="275" width="260" height="54" rx="8" fill="#3c3836" stroke="#89b482" stroke-width="2" />
+        <text x="155" y="298" fill="#89b482" text-anchor="middle" font-weight="700">Axiom: Excluded Middle</text>
+        <text x="155" y="317" fill="#d4be98" text-anchor="middle" font-size="11.5">P ∨ ¬P · depth 0</text>
 
-        <rect x="305" y="270" width="250" height="54" rx="8" fill="#3c3836" stroke="#89b482" stroke-width="2" />
-        <text x="430" y="293" fill="#89b482" text-anchor="middle" font-weight="700">Axioms: Integer Ring</text>
-        <text x="430" y="312" fill="#d4be98" text-anchor="middle" font-size="12">comm, assoc, distrib · depth 0</text>
+        <rect x="310" y="275" width="260" height="54" rx="8" fill="#3c3836" stroke="#89b482" stroke-width="2" />
+        <text x="440" y="298" fill="#89b482" text-anchor="middle" font-weight="700">Axioms: ℤ Ring &amp;
+            Induction</text>
+        <text x="440" y="317" fill="#d4be98" text-anchor="middle" font-size="11.5">ring ops, induction · depth 0</text>
 
-        <rect x="585" y="270" width="250" height="54" rx="8" fill="#3c3836" stroke="#a9b665" stroke-width="2" />
-        <text x="710" y="293" fill="#a9b665" text-anchor="middle" font-weight="700">Def: Even / Odd</text>
-        <text x="710" y="312" fill="#d4be98" text-anchor="middle" font-size="12">Even(2k), Odd(2k+1) · depth 0</text>
+        <rect x="595" y="275" width="260" height="54" rx="8" fill="#3c3836" stroke="#a9b665" stroke-width="2" />
+        <text x="725" y="298" fill="#a9b665" text-anchor="middle" font-weight="700">Def: Even / Odd</text>
+        <text x="725" y="317" fill="#d4be98" text-anchor="middle" font-size="11.5">Even(2k), Odd(2k+1) · depth 0</text>
 
         <!-- Edges (dependent -> dependency) -->
-        <line x1="350" y1="64" x2="235" y2="133" stroke="#7daea3" stroke-width="2" marker-end="url(#arr1)" />
-        <line x1="485" y1="64" x2="555" y2="133" stroke="#7daea3" stroke-width="2" marker-end="url(#arr1)" />
-        <path d="M 605 42 Q 805 85 770 268" fill="none" stroke="#7daea3" stroke-width="2" marker-end="url(#arr1)" />
-        <line x1="215" y1="189" x2="150" y2="268" stroke="#7daea3" stroke-width="2" marker-end="url(#arr1)" />
-        <line x1="515" y1="189" x2="450" y2="268" stroke="#7daea3" stroke-width="2" marker-end="url(#arr1)" />
-        <line x1="620" y1="189" x2="690" y2="268" stroke="#7daea3" stroke-width="2" marker-end="url(#arr1)" />
+        <!-- Top -> Middle -->
+        <line x1="340" y1="64" x2="180" y2="133" stroke="#7daea3" stroke-width="2" marker-end="url(#arr1)" />
+        <line x1="440" y1="64" x2="440" y2="133" stroke="#7daea3" stroke-width="2" marker-end="url(#arr1)" />
+        <line x1="540" y1="64" x2="700" y2="133" stroke="#7daea3" stroke-width="2" marker-end="url(#arr1)" />
+        <!-- Top -> Def: Even / Odd (outer right arc) -->
+        <path d="M 615 37 C 915 45 918 195 835 273" fill="none" stroke="#7daea3" stroke-width="2"
+            marker-end="url(#arr1)" />
+        <!-- Middle -> Base -->
+        <line x1="155" y1="189" x2="155" y2="273" stroke="#7daea3" stroke-width="2" marker-end="url(#arr1)" />
+        <line x1="440" y1="189" x2="440" y2="273" stroke="#7daea3" stroke-width="2" marker-end="url(#arr1)" />
+        <line x1="505" y1="189" x2="665" y2="273" stroke="#7daea3" stroke-width="2" marker-end="url(#arr1)" />
+        <line x1="665" y1="189" x2="505" y2="273" stroke="#7daea3" stroke-width="2" marker-end="url(#arr1)" />
+        <line x1="725" y1="189" x2="725" y2="273" stroke="#7daea3" stroke-width="2" marker-end="url(#arr1)" />
     </svg>
 </div>
