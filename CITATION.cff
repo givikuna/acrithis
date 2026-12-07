@@ -10,5 +10,5 @@ identifiers:
     - description: GitHub for the project
       type: url
       value: https://github.com/givikuna/acrithis
-license: GPLv3.0
+license: MIT
 repository-code: https://github.com/givikuna/acrithis
