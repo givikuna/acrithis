@@ -34,12 +34,6 @@ paginate: true
 
 ---
 
-## Autoformalization Drift
-
-- TO-DO
-
----
-
 ## Lumo's Code
 
 ```Lean
@@ -119,14 +113,29 @@ end Real
 
 ## DeepSeek's Mistake
 
-- TO-DO
+- This compiles in stock lean4 with zero errors and no `sorry`
+- And yet, it proves nothing
+- And that is obviously not a proof that $\sqrt 2$ is irrational
+
+<!-- With this, you could show how $4$ is irrational -->
+
+---
+
+## Autoformalization Drift
+
+- **Autoformalization**: translating informal natural-language math into formal code (e.g., Lean 4)
+- **Drift**: occurs when the formal statement silently diverges from the mathematical intent
+- Two failure modes we just saw:
+    - **Hallucinated proof** (Lumo): invents lemmas, fails to compile
+    - **Incorrect compilation** (DeepSeek): compiles cleanly, but proves a trivial or altered claim
+- Drift is the harder danger — the kernel stays green while the math is wrong
 
 ---
 
 ## Caveats on the Mistakes
 
 - The models used here are not frontier models and are working on simpler questions
-- However, frontier models on large enough problems on monolithic formalizations can make similar mistakes.
+- However, frontier models on large enough problems on monolithic formalizations can make similar mistakes
 
 ---
 
@@ -163,6 +172,7 @@ end Real
 
 - Lean4 simply proves the validity of your code
 - It does not check whether it is readable, related to what you're proving, or faithful
+- It can prove useless truths
 
 ---
 

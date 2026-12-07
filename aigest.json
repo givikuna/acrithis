@@ -22,7 +22,18 @@
                     "./README.md",
                     "./SOURCES.md",
                     "./Glossary.md",
-                    "aigest.json"
+                    "./aigest.json",
+                    "./Cargo.toml",
+                    "./Justfile",
+                    "./lean-toolchain",
+                    "./techstack.yml",
+                    "./.gitignore",
+                    "./.envrc",
+                    "./.gitattributes",
+                    "./.version",
+                    "./CITATION.cff",
+                    "./CODEOWNERS",
+                    "./.prettierrc"
                 ],
                 "dirs": ["./scripts"]
             }
