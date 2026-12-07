@@ -25,6 +25,6 @@ Proof destructuring into Merkle Dependency Graphs to be verified easier as a har
 
 ## COPYRIGHT NOTE:
 
-The name of this project is `Acrithis`, in reference to Acrithis from the video game, Warframe by Digital Extremes.
+The name of this repo is `Acrithis`, in reference to Acrithis from the video game, Warframe by Digital Extremes.
 The copyright to this name is not mine, and I am not affiliated with Digital Extremes in any form.
 The name simply pays homage to their work and does not attempt, or want to, pertain to Digital Extremes in any form besides paying homage to the character.
