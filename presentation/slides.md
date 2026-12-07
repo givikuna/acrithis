@@ -295,7 +295,12 @@ end Real
 
 ## Avoiding Reproving with a Seed
 
-- TO-DO (using Mathlib or another seed to ensure lack of issue)
+- Starting from an empty store creates a **cold-start problem** — every proof would rebuild basic math from scratch
+- Solution: **seed the database** with a trusted, pre-verified foundation (e.g., core `Mathlib` definitions and theorems)
+- Seeded nodes enter as `verified` with fixed, known hashes
+- Blocks definition cheating (like DeepSeek's fake `Real`):
+    - Reusing seeded `ℝ` and `Irrational` matches a **known hash**
+    - Swapping in a fake definition creates a new, **`unverified` node** flagged for human audit
 
 <!--
 
