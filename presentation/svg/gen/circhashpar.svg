@@ -44,6 +44,6 @@
  </line>
  <!-- Caption -->
  <text x="410" y="288" fill="#ea6962" text-anchor="middle" font-size="13" font-weight="700">
-  Neither hash can be computed first — cycles are structurally impossible
+  Neither hash can be computed first - cycles are structurally impossible
  </text>
 </svg>

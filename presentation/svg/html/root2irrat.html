@@ -1,46 +1,52 @@
 <div style="display:flex; justify-content:center; margin-top:10px;">
-    <svg viewBox="0 0 840 340" width="820" font-family="Roboto Mono, monospace" font-size="15">
+    <svg viewBox="0 0 880 330" width="840" font-family="Roboto Mono, monospace" font-size="14">
         <defs>
             <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7"
                 orient="auto-start-reverse">
                 <path d="M 0 1 L 10 5 L 0 9 z" fill="#7daea3" />
             </marker>
         </defs>
-        <!-- Root Proof -->
-        <rect x="275" y="10" width="290" height="50" rx="8" fill="#3c3836" stroke="#ea6962" stroke-width="2.5" />
-        <text x="420" y="40" fill="#ea6962" text-anchor="middle" font-weight="700">Theorem: √2 is Irrational</text>
 
-        <!-- Mid Layer -->
-        <rect x="20" y="125" width="235" height="52" rx="8" fill="#3c3836" stroke="#d3869b" stroke-width="2" />
-        <text x="137" y="149" fill="#d3869b" text-anchor="middle" font-weight="700">Strategy: Contradiction</text>
-        <text x="137" y="167" fill="#d4be98" text-anchor="middle" font-size="12">assume √2 = p/q (coprime)</text>
+        <!-- Top Theorem -->
+        <rect x="285" y="10" width="310" height="52" rx="8" fill="#3c3836" stroke="#ea6962" stroke-width="2.5" />
+        <text x="440" y="41" fill="#ea6962" text-anchor="middle" font-weight="700">Theorem: √2 is Irrational</text>
 
-        <rect x="295" y="125" width="250" height="52" rx="8" fill="#3c3836" stroke="#e78a4e" stroke-width="2.5"
+        <!-- Middle Layer -->
+        <rect x="60" y="128" width="248" height="54" rx="8" fill="#3c3836" stroke="#e78a4e" stroke-width="2.5"
             stroke-dasharray="6,3" />
-        <text x="420" y="149" fill="#e78a4e" text-anchor="middle" font-weight="700">Theorem: n² even → n even</text>
-        <text x="420" y="167" fill="#a9b665" text-anchor="middle" font-size="12">REUSED from Example 1!</text>
+        <text x="184" y="151" fill="#e78a4e" text-anchor="middle" font-weight="700">Theorem: n² even → n even</text>
+        <text x="184" y="170" fill="#a9b665" text-anchor="middle" font-size="12">REUSED · Ex. 1 deps collapsed</text>
 
-        <rect x="585" y="125" width="235" height="52" rx="8" fill="#3c3836" stroke="#e78a4e" stroke-width="2" />
-        <text x="702" y="149" fill="#e78a4e" text-anchor="middle" font-weight="700">Lemma: Lowest Terms</text>
-        <text x="702" y="167" fill="#d4be98" text-anchor="middle" font-size="12">2∣p ∧ 2∣q contradicts coprime</text>
+        <rect x="328" y="128" width="224" height="54" rx="8" fill="#3c3836" stroke="#d3869b" stroke-width="2" />
+        <text x="440" y="151" fill="#d3869b" text-anchor="middle" font-weight="700">Strategy: Contradiction</text>
+        <text x="440" y="170" fill="#d4be98" text-anchor="middle" font-size="12">(¬P → False) → P</text>
+
+        <rect x="572" y="128" width="248" height="54" rx="8" fill="#3c3836" stroke="#e78a4e" stroke-width="2" />
+        <text x="696" y="151" fill="#e78a4e" text-anchor="middle" font-weight="700">Lemma: Lowest Terms</text>
+        <text x="696" y="170" fill="#d4be98" text-anchor="middle" font-size="12">2∣p ∧ 2∣q → ¬Coprime(p, q)</text>
 
         <!-- Base Layer -->
-        <rect x="20" y="255" width="235" height="50" rx="8" fill="#3c3836" stroke="#89b482" stroke-width="2" />
-        <text x="137" y="285" fill="#89b482" text-anchor="middle" font-weight="700">Axiom: Excluded Middle</text>
+        <rect x="30" y="260" width="250" height="54" rx="8" fill="#3c3836" stroke="#89b482" stroke-width="2" />
+        <text x="155" y="283" fill="#89b482" text-anchor="middle" font-weight="700">Axioms: Integer Ring</text>
+        <text x="155" y="302" fill="#d4be98" text-anchor="middle" font-size="12">comm, assoc, distrib, cancel</text>
 
-        <rect x="295" y="255" width="250" height="50" rx="8" fill="#3c3836" stroke="#a9b665" stroke-width="2" />
-        <text x="420" y="285" fill="#a9b665" text-anchor="middle" font-weight="700">Def: Rational &amp; Coprime</text>
+        <rect x="315" y="260" width="250" height="54" rx="8" fill="#3c3836" stroke="#89b482" stroke-width="2" />
+        <text x="440" y="283" fill="#89b482" text-anchor="middle" font-weight="700">Axiom: Excluded Middle</text>
+        <text x="440" y="302" fill="#d4be98" text-anchor="middle" font-size="12">P ∨ ¬P</text>
 
-        <rect x="585" y="255" width="235" height="50" rx="8" fill="#3c3836" stroke="#a9b665" stroke-width="2" />
-        <text x="702" y="285" fill="#a9b665" text-anchor="middle" font-weight="700">Def: Even / Odd</text>
+        <rect x="600" y="260" width="250" height="54" rx="8" fill="#3c3836" stroke="#a9b665" stroke-width="2" />
+        <text x="725" y="283" fill="#a9b665" text-anchor="middle" font-weight="700">Def: Rational &amp; Coprime</text>
+        <text x="725" y="302" fill="#d4be98" text-anchor="middle" font-size="12">p/q (q ≠ 0), gcd(p, q) = 1</text>
 
-        <!-- Edges -->
-        <line x1="340" y1="60" x2="165" y2="123" stroke="#7daea3" stroke-width="2" marker-end="url(#arr2)" />
-        <line x1="420" y1="60" x2="420" y2="123" stroke="#7daea3" stroke-width="2" marker-end="url(#arr2)" />
-        <line x1="500" y1="60" x2="675" y2="123" stroke="#7daea3" stroke-width="2" marker-end="url(#arr2)" />
-        <line x1="137" y1="177" x2="137" y2="253" stroke="#7daea3" stroke-width="2" marker-end="url(#arr2)" />
-        <line x1="420" y1="177" x2="660" y2="253" stroke="#7daea3" stroke-width="2" marker-end="url(#arr2)" />
-        <line x1="702" y1="177" x2="465" y2="253" stroke="#7daea3" stroke-width="2" marker-end="url(#arr2)" />
-        <line x1="702" y1="177" x2="702" y2="253" stroke="#7daea3" stroke-width="2" marker-end="url(#arr2)" />
+        <!-- Edges (dependent -> dependency) -->
+        <line x1="355" y1="62" x2="200" y2="126" stroke="#7daea3" stroke-width="2" marker-end="url(#arr2)" />
+        <line x1="440" y1="62" x2="440" y2="126" stroke="#7daea3" stroke-width="2" marker-end="url(#arr2)" />
+        <line x1="525" y1="62" x2="680" y2="126" stroke="#7daea3" stroke-width="2" marker-end="url(#arr2)" />
+        <path d="M 285 36 C 20 50 15 155 55 258" fill="none" stroke="#7daea3" stroke-width="2"
+            marker-end="url(#arr2)" />
+        <path d="M 595 36 C 860 50 865 155 825 258" fill="none" stroke="#7daea3" stroke-width="2"
+            marker-end="url(#arr2)" />
+        <line x1="440" y1="182" x2="440" y2="258" stroke="#7daea3" stroke-width="2" marker-end="url(#arr2)" />
+        <line x1="696" y1="182" x2="710" y2="258" stroke="#7daea3" stroke-width="2" marker-end="url(#arr2)" />
     </svg>
 </div>

@@ -6,6 +6,9 @@ paginate: true
 ## Decomposing Proofs into Dependency Graphs and its Use Cases
 
 - By: Givi Tsvariani
+- For: Math495 - AI Tools in Mathematics
+- Professor: Lisa Carbone
+- Fall Semester, 2026
 
 ---
 
@@ -65,10 +68,11 @@ theorem twelve_divides_square_implies_twelve_divides_number (n : ℤ) :
 
 ## Lumo's Mistakes
 
+- This is actually disproven, and not actually provable, yet Lumo tries to prove it. And fails.
 - There is no such thing as `Not_dvd_of_not_dvd` in `Mathlib`.
 - `n²` isn't valid Lean syntax, it must be `n ^ 2`.
 - `have 12_eq` is also a syntax error, as identifiers can't start with a digit.
-- `contradiction h2 h2` references a `h2`, a variable he never declared.
+- `contradiction h2 h2'` references a `h2'`, a variable he never declared.
 - Yet Lumo claims that this is a perfectly valid proof.
 
 ---
@@ -131,13 +135,7 @@ DeepSeek's Citations
 - Rich mathematical library (`Mathlib`) and generally a rich ecosystem
 - Turing complete programming language
 
----
-
-## Issues with Lean4
-
-- Lean4 simply proves the validity of your code
-- It does not check whether it is readable, related to what you're proving, or faithful
-- As such, Lean4 is a verifying tool, but someone must verify the tool itself
+<!--
 
 ---
 
@@ -154,6 +152,15 @@ DeepSeek's Citations
 
 - If a Lean program type-checks with no `sorry`, the proof that Lean checked is almost certainly valid.
 
+-->
+
+---
+
+## Issues with Lean4
+
+- Lean4 simply proves the validity of your code
+- It does not check whether it is readable, related to what you're proving, or faithful
+
 ---
 
 ## Dependency Graphs
@@ -162,6 +169,10 @@ DeepSeek's Citations
 - They are acyclic (but not necessarily trees)
 - Directed Acyclic Graphs (DAGs)
 - Used in package managers, directory graphs, and more.
+
+---
+
+![w:1300](svg/gen/dagex1.svg)
 
 ---
 
@@ -179,13 +190,13 @@ DeepSeek's Citations
 
 ## Full Mapping
 
-| Proof Element  | Logic            | Type Theory              | DAG                      |
-| :------------- | :--------------- | :----------------------- | :----------------------- |
-| **Axiom**      | Postulate        | Inhabited Type (no body) | Base Node (depth 0)      |
-| **Definition** | Term / Predicate | Type or Function         | Dependency Node          |
-| **Theorem**    | Proven Claim     | Program (term of Type)   | Interior / Top Node      |
-| **Strategy**   | Proof Pattern    | Higher-Order Function    | Reusable Node            |
-| **Citation**   | Implication      | Function Application     | Directed Edge (`A -> B`) |
+| Proof Element  | Logic            | Type Theory                     | DAG                      |
+| :------------- | :--------------- | :------------------------------ | :----------------------- |
+| **Axiom**      | Postulate        | Type (Postulated Term w/o body) | Base Node (depth 0)      |
+| **Definition** | Term / Predicate | Type or Function                | Dependency Node          |
+| **Theorem**    | Proven Claim     | Program (term of Type)          | Interior / Top Node      |
+| **Strategy**   | Proof Pattern    | Higher-Order Function           | Reusable Node            |
+| **Citation**   | Implication      | Function Application            | Directed Edge (`A -> B`) |
 
 <!--
 
@@ -233,10 +244,11 @@ DeepSeek's Citations
 
 - Thm: $\sqrt2$ cannot be written as a ratio of integers.
 - For the sake of contradiction assume $\sqrt2=\frac pq$ in lowest terms ($\gcd(p,q)=1$) where $p,q\in\mathbb Z$.
+- Recall, $n^2$ is even $\implies n$ is even.
 - Squaring gives $p^2=2q^2$, so $p=2k$ for some $k\in\mathbb Z$.
 - Substituting gives $4k^2=2q^2\implies q^2=2k^2$.
 - Because $n^2$ is even means $n$ is even, $q$ is even (re-used the first example).
-- Both $p$ and $q$ are divisible by $2$, thus $\gcd(p,q)=2$, which is a contradiction.
+- Both $p$ and $q$ are divisible by $2$, thus $\gcd(p,q)\geq2$, which is a contradiction.
 - Therefore, $\sqrt2$ is irrational.
 - $\blacksquare$.
 
@@ -286,7 +298,7 @@ DeepSeek's Citations
 
 ## Example of a Proof as a Node in JSON
 
-```json
+```
 {
     "name": "n2_even_imp_n_even",
     "node_type": "theorem",
@@ -330,10 +342,11 @@ DeepSeek's Citations
 
 ## The Merkle Property Consequences
 
-- **Tamper-evidence**: alter any ancestor, and the top theorem's hash breaks immediately
-- **Deduplication**: independent proofs of the same lemma collapse into one stored node
+- **Tamper-evidence**: alter any ancestor, and the top theorem's hash breaks immediately (at rehash)
+- **Deduplication**: proofs of the same lemma (with the same source files) collapse into one stored node
 - **Content-addressed lookup**: $O(1)$ fetch at `store/<aa>/<hash>/`
-- **Partial verification**: verifying a theorem only requires its local transitive closure
+
+<!-- - **Partial verification**: verifying a theorem only requires its local transitive closure -->
 
 ---
 
@@ -362,7 +375,7 @@ DeepSeek's Citations
 
 ## Caveat about New Nodes
 
-- **Known Nodes** can get marked as **New Nodes** if its `source.lean` or `doc.tex` are slightly different (even if they do the same thing)
+- **Known Nodes** can get marked as **New Nodes** if their `source.lean` or `doc.tex` files are slightly different (even if they do the same thing)
 - As such, an LLM or a human would have to find that out in the database
 - For this, we would allow an MCP server (and a GUI for humans) for searching through the database
 - Given tools for seeing if any node can be re-used rather than making a new node (to avoid duplication further)

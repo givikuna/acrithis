@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 365" width="780" font-family="Roboto Mono, monospace" font-size="15">
+ <defs>
+  <marker id="arr-dag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+   <path d="M 0 1 L 10 5 L 0 9 z" fill="#7daea3">
+   </path>
+  </marker>
+ </defs>
+ <!-- Edges (dependent -&gt; dependency) -->
+ <line x1="315" y1="81" x2="245" y2="145" stroke="#7daea3" stroke-width="2" marker-end="url(#arr-dag)">
+ </line>
+ <line x1="365" y1="81" x2="435" y2="145" stroke="#7daea3" stroke-width="2" marker-end="url(#arr-dag)">
+ </line>
+ <line x1="245" y1="191" x2="315" y2="255" stroke="#7daea3" stroke-width="2" marker-end="url(#arr-dag)">
+ </line>
+ <line x1="435" y1="191" x2="365" y2="255" stroke="#7daea3" stroke-width="2" marker-end="url(#arr-dag)">
+ </line>
+ <line x1="485" y1="191" x2="555" y2="255" stroke="#7daea3" stroke-width="2" marker-end="url(#arr-dag)">
+ </line>
+ <!-- Top Node -->
+ <circle cx="340" cy="58" r="32" fill="#3c3836" stroke="#ea6962" stroke-width="2.5">
+ </circle>
+ <text x="340" y="65" fill="#ea6962" text-anchor="middle" font-size="22" font-weight="700">
+  A
+ </text>
+ <!-- Middle Layer -->
+ <circle cx="220" cy="168" r="32" fill="#3c3836" stroke="#e78a4e" stroke-width="2">
+ </circle>
+ <text x="220" y="175" fill="#e78a4e" text-anchor="middle" font-size="22" font-weight="700">
+  B
+ </text>
+ <circle cx="460" cy="168" r="32" fill="#3c3836" stroke="#e78a4e" stroke-width="2">
+ </circle>
+ <text x="460" y="175" fill="#e78a4e" text-anchor="middle" font-size="22" font-weight="700">
+  C
+ </text>
+ <!-- Base Layer -->
+ <circle cx="340" cy="278" r="32" fill="#3c3836" stroke="#89b482" stroke-width="2.5">
+ </circle>
+ <text x="340" y="285" fill="#89b482" text-anchor="middle" font-size="22" font-weight="700">
+  D
+ </text>
+ <circle cx="580" cy="278" r="32" fill="#3c3836" stroke="#89b482" stroke-width="2">
+ </circle>
+ <text x="580" y="285" fill="#89b482" text-anchor="middle" font-size="22" font-weight="700">
+  E
+ </text>
+ <!-- Legend -->
+ <rect x="520" y="26" width="250" height="44" rx="8" fill="#3c3836" stroke="#504945" stroke-width="1.5">
+ </rect>
+ <text x="645" y="53" fill="#d4be98" text-anchor="middle" font-size="13">
+  A -&gt; B : A depends on B
+ </text>
+ <!-- Shared Dependency Callout -->
+ <text x="135" y="273" fill="#a9b665" text-anchor="middle" font-size="13" font-weight="700">
+  Shared
+            dependency
+ </text>
+ <text x="135" y="292" fill="#d4be98" text-anchor="middle" font-size="13">
+  (DAG, not a tree)
+ </text>
+ <line x1="220" y1="278" x2="298" y2="278" stroke="#a9b665" stroke-width="1.8" stroke-dasharray="5,4">
+ </line>
+ <!-- Bottom Caption -->
+ <text x="400" y="346" fill="#d4be98" text-anchor="middle" font-size="13">
+  Base nodes (D, E) have no dependencies Â· Edges flow one way (acyclic)
+ </text>
+</svg>
