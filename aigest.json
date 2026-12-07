@@ -11,7 +11,7 @@
         "present": {
             "includeOnly": {
                 "files": ["./README.md", "./SOURCES.md", "./Glossary.md"],
-                "dirs": ["./docs", "./presentation", "./paper"]
+                "dirs": ["./presentation"]
             }
         },
 

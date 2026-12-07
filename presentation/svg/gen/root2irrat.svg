@@ -79,4 +79,22 @@
  </line>
  <line x1="480" y1="64" x2="480" y2="128" stroke="#7daea3" stroke-width="2" marker-end="url(#arr2)">
  </line>
+ <line x1="600" y1="64" x2="740" y2="128" stroke="#7daea3" stroke-width="2" marker-end="url(#arr2)">
+ </line>
+ <!-- Top -&gt; Base (outer arcs) -->
+ <path d="M 315 37 C 15 45 12 195 95 270" fill="none" stroke="#7daea3" stroke-width="2" marker-end="url(#arr2)">
+ </path>
+ <path d="M 645 37 C 945 45 948 195 865 270" fill="none" stroke="#7daea3" stroke-width="2" marker-end="url(#arr2)">
+ </path>
+ <!-- Middle -&gt; Base -->
+ <line x1="430" y1="184" x2="363" y2="270" stroke="#7daea3" stroke-width="2" marker-end="url(#arr2)">
+ </line>
+ <line x1="530" y1="184" x2="570" y2="270" stroke="#7daea3" stroke-width="2" marker-end="url(#arr2)">
+ </line>
+ <line x1="680" y1="184" x2="430" y2="270" stroke="#7daea3" stroke-width="2" marker-end="url(#arr2)">
+ </line>
+ <line x1="745" y1="184" x2="635" y2="270" stroke="#7daea3" stroke-width="2" marker-end="url(#arr2)">
+ </line>
+ <line x1="810" y1="184" x2="810" y2="270" stroke="#7daea3" stroke-width="2" marker-end="url(#arr2)">
+ </line>
 </svg>
