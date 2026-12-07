@@ -10,7 +10,7 @@
     "profiles": {
         "present": {
             "includeOnly": {
-                "files": ["./README.md", "./SOURCES.md", "./Glossary.md"],
+                "files": ["./README.md"],
                 "dirs": ["./presentation"]
             }
         },
