@@ -62,6 +62,6 @@
  </line>
  <!-- Bottom Caption -->
  <text x="400" y="346" fill="#d4be98" text-anchor="middle" font-size="13">
-  Base nodes (D, E) have no dependencies Â· Edges flow one way (acyclic)
+  Base nodes (D, E) have no dependencies - Edges flow one way (acyclic)
  </text>
 </svg>

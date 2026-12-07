@@ -72,7 +72,7 @@ theorem twelve_divides_square_implies_twelve_divides_number (n : ℤ) :
 - There is no such thing as `Not_dvd_of_not_dvd` in `Mathlib`.
 - `n²` isn't valid Lean syntax, it must be `n ^ 2`.
 - `have 12_eq` is also a syntax error, as identifiers can't start with a digit.
-- `contradiction h2 h2'` references a `h2'`, a variable he never declared.
+- `contradiction h2 h2'` references a `h2'`, a variable it never declared.
 - Yet Lumo claims that this is a perfectly valid proof.
 
 ---
@@ -106,7 +106,18 @@ p {
 DeepSeek's Citations
 -->
 
+<!--
 ![w:1200](img/dsf3.png)
+-->
+
+Citations used:
+
+- Diameter $\leq 2$: immediate
+- $P_4$-free: Bacsó-Tuza / standard cograph characterization (a graph is $P_4$-free iff every induced subgraph with $\geq2$ vertices is disconnected or its complement is disconnected)
+- $C_4$-free: unique common neighbour rules out $4$-cycles
+- Trivially perfect graphs = $\{P_4,C_4\}$-free, any every connected trivially perfect graph has a universal vertex (standard; see Golumbic, Algorithmic Graph Theory and Perfect Graphs, or Brandstadt-Le-Spinrad, Graph Classes: A survey).
+
+The desired vertex is the universal guaranteed by the trivially perfect characterization.
 
 ---
 
@@ -114,8 +125,8 @@ DeepSeek's Citations
 
 - The Bacsó and Tuza (1990) theorem cited by DeepSeek is actually a theorem by Seinsche (1974)
 - Completely different theorems
-- He also assumed that vertices $x$ and $c$ aren't neighbours, and in the next clause said they were.
-- And he never used finiteness in his proof. Thus making his proof incorrect.
+- It also assumed that vertices $x$ and $c$ aren't neighbours, and in the next clause said they were.
+- And it never used finiteness in its proof. Thus making its proof incorrect.
 
 ---
 
