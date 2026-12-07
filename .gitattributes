@@ -2,10 +2,13 @@
 *.tynix linguist-language=Nix
 
 *.lean linguist-detectable=true
-*.lean linguist-language=Lean4
+*.lean linguist-language=Lean 4
 
 *.nu linguist-detectable=true
 *.nu linguist-language=Nu
+
+*.pdf linguist-detectable=true
+*.pdf linguist-language=Curry
 
 *.conf linguist-language=INI
 
