@@ -12,6 +12,11 @@
             "includeOnly": {
                 "files": ["./README.md"],
                 "dirs": ["./presentation"]
+            },
+            "dir": {
+                "presentation/test/": {
+                    "ignore": true
+                }
             }
         },
 

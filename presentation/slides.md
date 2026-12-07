@@ -177,9 +177,9 @@ So, it comes out to be true.
 
 - This compiles in stock lean4 with zero errors and no `sorry`
 - And yet, it proves nothing
-- And that is obviously not a proof that $\sqrt 2$ is irrational
-
-<!-- With this, you could show how $4$ is irrational -->
+- Instead of constructing real numbers, it defines a two-variant enum of either `ofRat q` or a label `sqrt2` with no properties whatsoever
+- `cases h` immediately discharges the proof.
+- You could rename `sqrt2` to `fifteen` and it'd now say that $15$ is irrational
 
 ---
 
@@ -468,7 +468,7 @@ So, it comes out to be true.
 
 - **Known Nodes** can get marked as **New Nodes** if their `source.lean` files are slightly different (even if they do the same thing)
 - As such, an LLM or a human would have to find that out in the database
-- Given tools and a GUI for this, as well as checking the `doc.tex` to see if the proof makes sense and then reading the `source.lean` to check fir autoformalization drifting makes this job easier
+- Given tools and a GUI for this, as well as checking the `doc.tex` to see if the proof makes sense and then reading the `source.lean` to check for autoformalization drifting makes this job easier
 
 ---
 
@@ -486,11 +486,10 @@ So, it comes out to be true.
 
 ## Conclusion
 
-- TO-DO
-
----
-
-## Thank You
+- **Verification alone isn't enough**
+- **Decompose to audit**
+- **Trust via Merkle hashing**
+- **Humans stay in control**
 
 ---
 
@@ -512,7 +511,7 @@ So, it comes out to be true.
 - **Lean 4**: de Moura & Ullrich (2021), _The Lean 4 Theorem Prover and Programming Language_ (CADE 28), `lean-lang.org`
 - **Nix**: Dolstra (2006), _The Purely Functional Software Deployment Model_; Nix Reference Manual, `nix.dev/manual/nix/latest/store/`
 - **BLAKE3**: O'Connor, Aumasson, Neves, & Wilcox-O'Hearn (2020), _BLAKE3: One function, fast everywhere_, `github.com/BLAKE3-team/BLAKE3-specs`
-- **Merkle**: Merkle, R. C. (1988). A Digital Signature Based on a Conventional Encryption Function. Advances in Cryptology — CRYPTO '87, LNCS 293, 369-378. Springer.
+- **Merkle**: Merkle (1988), _A Digital Signature Based on a Conventional Encryption Function_ (CRYPTO '87), LNCS 293, pp. 369-378
 - **DeepSeek**: DeepSeek-AI (2026), _DeepSeek_, `chat.deepseek.com`
 - **Proton Lumo**: Proton AG (2026), _Proton Lumo_, `lumo.proton.me`
 
@@ -525,3 +524,9 @@ li {
   margin-bottom: 0.45em;
 }
 </style>
+
+---
+
+## Thank You
+
+Questions?
