@@ -3,7 +3,7 @@ marp: true
 paginate: true
 ---
 
-## Decomposing Proofs into Dependency Graphs and its Use Cases
+## Decomposing Proofs into Dependency Graphs and Its Use Cases
 
 - By: Givi Tsvariani
 - For: Math495 - AI Tools in Mathematics
@@ -120,7 +120,7 @@ DeepSeek's Citations
 
 The desired vertex is the universal guaranteed by the trivially perfect characterization."
 
-- DeepSeek's Citations
+\- DeepSeek's Citations
 
 ---
 
@@ -423,4 +423,19 @@ The desired vertex is the universal guaranteed by the trivially perfect characte
 
 ## Citations
 
-TO-DO
+- **Lean 4**: de Moura & Ullrich (2021), _The Lean 4 Theorem Prover and Programming Language_ (CADE 28), `lean-lang.org`
+- **Nix**: Dolstra (2006), _The Purely Functional Software Deployment Model_; Nix Reference Manual, `nix.dev/manual/nix/latest/store/`
+- **BLAKE3**: O'Connor, Aumasson, Neves, & Wilcox-O'Hearn (2020), _BLAKE3: One function, fast everywhere_, `github.com/BLAKE3-team/BLAKE3-specs`
+- **Merkle**: Merkle, R. C. (1988). A Digital Signature Based on a Conventional Encryption Function. Advances in Cryptology — CRYPTO '87, LNCS 293, 369-378. Springer.
+- **DeepSeek**: DeepSeek-AI (2026), _DeepSeek_ (no DeepThink/Search), `chat.deepseek.com`
+- **Proton Lumo**: Proton AG (2026), _Proton Lumo (Apertus)_, `lumo.proton.me`
+
+<style scoped>
+ul {
+  font-size: 0.72em;
+  line-height: 1.45;
+}
+li {
+  margin-bottom: 0.45em;
+}
+</style>
