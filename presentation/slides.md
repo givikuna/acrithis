@@ -85,6 +85,7 @@ theorem twelve_divides_square_implies_twelve_divides_number (n : ℤ) :
 - There is no such thing as `Not_dvd_of_not_dvd` in `Mathlib`.
 - `have 12_eq` is also a syntax error, as identifiers can't start with a digit.
 - `contradiction h2 h2'` references variable `h2'`, but it is never declared.
+- `contradiction` also doesn't take any arguments.
 - Yet Lumo claims that this is a perfectly valid proof.
 
 ---
@@ -125,7 +126,7 @@ end Real
 This comment is me trying to figure out what the above code does
 DeepSeek is confusing me
 
-`inductive Real` means Real acts like a typed union (like a Sigma type?)
+`inductive Real` means Real acts like a typed union (like a sum type or a tagged union)
 
 ofRat is of type MyRat -> Real
 sqrt2 is of type Real
@@ -352,7 +353,7 @@ So, it comes out to be true.
     - **Axiom**: Postulated term (_human-only_)
     - **Definition**: Named type, predicate, or term (`Even`, `Irrational`)
     - **Theorem**: Lean 4 proof program
-    - **Strategy**: Reusable higher-order proof pattern
+    - **Strategy**: Reusable higher-order proof pattern (sometimes metaprograms in Lean)
 - Each node carries:
     - `source.lean` (machine-checked) + `doc.tex` (human-readable)
     - Typed `dependencies` (`uses` / `extends`), `lean_version`, and `hash`
@@ -411,7 +412,7 @@ So, it comes out to be true.
 - Storage metadata (`name`, `created_at`, `created_by`, `tags`, `trust_level`) is excluded from this
 - `doc.tex` is also excluded from this
 - Same content $\implies$ **same hash** $\implies$ **same path**:
-    - `store/<aa>/<full-hash>/`
+    - `store/<hash>-<name>/`
 - Directly inspired by the Nix store - identical subproofs deduplicate automatically
 - However, different hashes could still be mathematically identical (more on this later).
 
@@ -435,7 +436,7 @@ So, it comes out to be true.
 
 - **Tamper-evidence**: alter any dependency, and the top theorem's hash breaks immediately (at rehash)
 - **Deduplication**: proofs of the same lemma (with the same source files) collapse into one stored node
-- **Content-addressed lookup**: $O(1)$ fetch at `store/<aa>/<hash>/`
+- **Content-addressed lookup**: $O(1)$ fetch at `store/<hash>-<name>/`
 
 <!-- - **Partial verification**: verifying a theorem only requires its local transitive closure -->
 
@@ -467,10 +468,7 @@ So, it comes out to be true.
 ## Caveat about New Nodes
 
 - **Known Nodes** can get marked as **New Nodes** if their `source.lean` files are slightly different (even if they do the same thing).
-- As such, an LLM or a human would have to find that out in the database.
-- Given tools and a GUI for this, as well as checking the `doc.tex` to see if the proof makes sense and then reading the `source.lean` to check for autoformalization drifting makes this job easier.
-- You could also reduce a lean program to its normalized kernel expression to have a higher likelihood of the same mathematical meaning being caught easier.
-- Although this is still not guaranteed
+- **Syntactic v.s. structural hashing**: hashing raw `source.lean` can break on various reasons, but hashing a normalized kernel expression (or $\alpha$-equivalent AST) catches trivial rewrites.
 
 ---
 
@@ -493,6 +491,8 @@ So, it comes out to be true.
 - **Trust via Merkle hashing**
 - **Humans stay in control**
 
+<!--
+
 ---
 
 ## Tooling
@@ -505,6 +505,8 @@ So, it comes out to be true.
     - For generating the SVGs from `HTML`
 - Nix Flake
     - For the dev environment everything was written and tested in
+
+-->
 
 ---
 
