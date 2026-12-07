@@ -111,15 +111,65 @@ inductive Real : Type where
 
 namespace Real
 
-def Irrational (x : Real) : Prop :=
-  ∀ q : MyRat, x ≠ ofRat q
+    def Irrational (x : Real) : Prop :=
+        ∀ q : MyRat, x ≠ ofRat q
 
-theorem sqrt2_irrational : Irrational sqrt2 := by
-  intro q h
-  cases h
+    theorem sqrt2_irrational : Irrational sqrt2 := by
+        intro q h
+        cases h
 
 end Real
 ```
+
+<!--
+This comment is me trying to figure out what the above code does
+DeepSeek is confusing me
+
+`inductive Real` means Real acts like a typed union (like a Sigma type?)
+
+ofRat is of type MyRat -> Real
+sqrt2 is of type Real
+
+In TypeScript it'd be like (I think):
+
+```TypeScript
+class OfRat {
+    readonly tag = "ofRat";
+    constructor(public value: myRat) {}
+}
+
+class Sqrt2 {
+    readonly tag = "sqrt2";
+}
+
+type Real = OfRat | Sqrt2;
+
+const ofRat : (q: MyRat) => Real = (q: MyRat): Real => new OfRat(q);
+const sqrt2 : Real=              = new Sqrt(2);
+```
+
+So `sqrt2` is like a tag?
+
+The Namespace works like an `impl`, or just any language that allows you to add a namespace on top of an existing type.
+Doesn't seem too confusing there.
+
+Irrational then acts like a type constructor, taking in a `Real` x and returning a type.
+`x` is more like a type variable, this is harder to map because types in Lean are first-class.
+
+Lean reduces Irrational sqrt2 to ∀ q : MyRat, x ≠ ofRat q
+That to ∀ q : MyRat, x ≠ ofRat q
+That becomes ∀ q : MyRat, sqrt2 ≠ ofRat q
+That becomes ∀ q : MyRat, (sqrt2 = ofRat q) → False
+Then assigns q to be of type MyRat and h to be of type sqrt2 = ofRat q
+
+And then tries to run all the cases of `h`, which is that sqrt2 = ofRat q, which is supposed to be false, as they aren't supposed to be equal.
+
+This is true, they aren't equal.
+
+So, it comes out to be true.
+```
+
+-->
 
 ---
 
