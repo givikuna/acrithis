@@ -17,8 +17,14 @@
 
         "flakey": {
             "includeOnly": {
-                "files": ["./flake.nix", "./README.md", "./SOURCES.md", "./Glossary.md"],
-                "dirs": ["./presentation", "./scripts"]
+                "files": [
+                    "./flake.nix",
+                    "./README.md",
+                    "./SOURCES.md",
+                    "./Glossary.md",
+                    "aigest.json"
+                ],
+                "dirs": ["./scripts"]
             }
         }
     }

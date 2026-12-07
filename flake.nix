@@ -12,6 +12,8 @@
     lean4-nix.inputs.nixpkgs.follows = "nixpkgs";
 
     mk-script.url = "github:givikuna/nix-mkScript";
+
+    gvpkgs-flake.url = "github:givikuna/gvpkgs";
   };
 
   outputs =
@@ -22,6 +24,7 @@
       flake-utils,
       lean4-nix,
       mk-script,
+      gvpkgs-flake,
     }:
     flake-utils.lib.eachDefaultSystem (system: {
       devShells.default =
@@ -33,6 +36,7 @@
               (lean4-nix.readToolchainFile ./lean-toolchain)
             ];
           };
+          gvpkgs = gvpkgs-flake.packages.${system};
           mkScript = mk-script.lib.mkScript pkgs { };
         in
         pkgs.mkShell {
@@ -40,8 +44,7 @@
             let
               rustToolchain = fenix.packages.${system}.complete.toolchain;
             in
-            with pkgs;
-            [
+            (with pkgs; [
               # rust
               rustToolchain
 
@@ -68,16 +71,20 @@
               sqls
               sql-formatter
 
+              prettier
+              prettierd
+
               marp-cli
 
               pup
 
               (mkScript "mkMarp" "./scripts/mkMarp.sh")
               (mkScript "mkSvg" "./scripts/mkSvg.nu")
-            ];
+            ])
+            ++ (with gvpkgs; [ livescript ]);
 
           shellHook = ''
-            echo "sup"
+            echo "hello"
           '';
         };
     });
