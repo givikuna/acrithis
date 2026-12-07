@@ -31,6 +31,18 @@ paginate: true
 - Let's try to break `Proton Lumo Apertus`.
 - Let's ask:
     - Write a short, rigorous proof and a complete Lean4 proof with no sorry, of the following theorem: For every integer $n$, if $12$ divides $n^2$, then $12$ divides $n$.
+- This is actually disprovable with a counterexample:
+    - $n = 6$: $12 \mid 36$, but $12 \nmid 6$
+
+<style scoped>
+ul {
+  font-size: 0.9em;
+  line-height: 1.45;
+}
+li {
+  margin-bottom: 0.45em;
+}
+</style>
 
 ---
 
@@ -72,7 +84,7 @@ theorem twelve_divides_square_implies_twelve_divides_number (n : ℤ) :
 - This is actually disproven, and not actually provable, yet Lumo tries to prove it. And fails.
 - There is no such thing as `Not_dvd_of_not_dvd` in `Mathlib`.
 - `have 12_eq` is also a syntax error, as identifiers can't start with a digit.
-- `contradiction h2 h2'` references a `h2'`, a variable it never declared.
+- `contradiction h2 h2'` references variable `h2'`, but it is never declared.
 - Yet Lumo claims that this is a perfectly valid proof.
 
 ---
@@ -127,7 +139,7 @@ end Real
 - **Drift**: occurs when the formal statement silently diverges from the mathematical intent
 - Two failure modes we just saw:
     - **Hallucinated proof** (Lumo): invents lemmas, fails to compile
-    - **Incorrect compilation** (DeepSeek): compiles cleanly, but proves a trivial or altered claim
+    - **Useless compilation** (DeepSeek): compiles cleanly, but proves a trivial or altered claim
 - Drift is the harder danger — the kernel stays green while the math is wrong
 
 ---
@@ -199,6 +211,8 @@ end Real
     - Definitions
     - Theorems (including Proof Strategies, as they're higher order theorems in DTT)
 
+<!--
+
 ---
 
 ## Full Mapping
@@ -210,6 +224,8 @@ end Real
 | **Theorem**    | Proven Claim       | Program (term of Type) | Node                |
 | **Proof**      | Claim Being Proven | Program (term of Type) | Top Node            |
 | **Strategy**   | Proof Pattern      | Higher-Order Function  | Node                |
+
+-->
 
 <!--
 
@@ -340,7 +356,7 @@ end Real
 
 ## Hashing a Node
 
-- A cryptographic hash (`BLAKE3`) fingerprints a node's exact semantic content:
+- A cryptographic hash (`BLAKE3`) fingerprints a node's exact syntactic content:
     - `name`, `node_type`, `lean_version`, `source.lean`, and sorted dependencies
 - Storage metadata (`created_at`, `created_by`, `tags`, `trust_level`) is excluded from this
 - `doc.tex` is also excluded from this
@@ -394,7 +410,7 @@ end Real
 - Formalizes each node into Lean 4 (`source.lean`)
 - So we get two kinds of nodes after each proof:
     - **Known Nodes**: hash matches an existing verified node
-    - **New Nodes**: Hash not in the store (inserts as `unverified`)
+    - **New Nodes**: hash not in the store (inserts as `unverified`)
 
 ---
 
@@ -415,6 +431,12 @@ end Real
 - Privilege Separation
     - AI can only append `unverified` theorems and strategies
     - Only humans can add `Axiom` nodes or promote a node to `verified`
+
+---
+
+## Conclusion
+
+- TO-DO
 
 ---
 
@@ -441,8 +463,8 @@ end Real
 - **Nix**: Dolstra (2006), _The Purely Functional Software Deployment Model_; Nix Reference Manual, `nix.dev/manual/nix/latest/store/`
 - **BLAKE3**: O'Connor, Aumasson, Neves, & Wilcox-O'Hearn (2020), _BLAKE3: One function, fast everywhere_, `github.com/BLAKE3-team/BLAKE3-specs`
 - **Merkle**: Merkle, R. C. (1988). A Digital Signature Based on a Conventional Encryption Function. Advances in Cryptology — CRYPTO '87, LNCS 293, 369-378. Springer.
-- **DeepSeek**: DeepSeek-AI (2026), _DeepSeek_ (no DeepThink/Search), `chat.deepseek.com`
-- **Proton Lumo**: Proton AG (2026), _Proton Lumo (Apertus)_, `lumo.proton.me`
+- **DeepSeek**: DeepSeek-AI (2026), _DeepSeek_, `chat.deepseek.com`
+- **Proton Lumo**: Proton AG (2026), _Proton Lumo_, `lumo.proton.me`
 
 <style scoped>
 ul {
