@@ -4,6 +4,9 @@
 *.lean linguist-detectable=true
 *.lean linguist-language=Lean4
 
+*.nu linguist-detectable=true
+*.nu linguist-language=Nu
+
 *.conf linguist-language=INI
 
 *.md linguist-detectable=false
