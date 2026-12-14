@@ -7,9 +7,6 @@
 *.nu linguist-detectable=true
 *.nu linguist-language=Nu
 
-*.pdf linguist-detectable=true
-*.pdf linguist-language=Curry
-
 *.conf linguist-language=INI
 
 *.md linguist-detectable=false
